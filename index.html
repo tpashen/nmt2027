@@ -10,6 +10,10 @@
     body {
       font-family: 'Inter', sans-serif;
       background-color: #f4f6f9;
+      color: #1e293b;
+      margin: 0;
+    }
+
     /* Фірмова палітра probne-nmt.osvita.ua та НМТ-2026 */
     .osvita-topbar {
       background-color: #ffffff;
@@ -34,6 +38,7 @@
       background-color: #ffffff;
       color: #334155;
       transition: all 0.15s ease;
+      cursor: pointer;
     }
 
     .q-nav-pill:hover {
@@ -131,20 +136,30 @@
     }
     .m-int-lim {
       display: inline-flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.72em;
+      line-height: 1.05;
+      margin-left: 1px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
   <!-- ВЕРХНЯ ПАНЕЛЬ ЗА ЗРАЗКОМ ІСПИТ НМТ-2026 -->
   <header class="osvita-topbar shadow-sm sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
       <nav class="flex items-center gap-5 sm:gap-7 text-xs sm:text-sm font-medium text-slate-600 overflow-x-auto">
-        <button type="button" onclick="goTopTab('exam')" id="top-tab-exam" class="py-3.5 border-b-2 border-[#c8102e] text-[#c8102e] font-semibold whitespace-nowrap">
+        <button type="button" onclick="goTopTab('exam')" id="top-tab-exam" class="py-3.5 border-b-2 border-[#c8102e] text-[#c8102e] font-semibold whitespace-nowrap cursor-pointer">
           Іспит
         </button>
-        <button type="button" onclick="goTopTab('ref-pdf')" class="py-3.5 border-b-2 border-transparent hover:text-slate-900 whitespace-nowrap">
+        <button type="button" onclick="goTopTab('ref-pdf')" class="py-3.5 border-b-2 border-transparent hover:text-slate-900 whitespace-nowrap cursor-pointer">
           Математика: довідкові матеріали
         </button>
-        <button type="button" onclick="goTopTab('ref-html')" class="py-3.5 border-b-2 border-transparent hover:text-slate-900 whitespace-nowrap">
+        <button type="button" onclick="goTopTab('ref-html')" class="py-3.5 border-b-2 border-transparent hover:text-slate-900 whitespace-nowrap cursor-pointer">
           Формули та таблиці
         </button>
-        <button type="button" onclick="goTopTab('rules')" class="py-3.5 border-b-2 border-transparent hover:text-slate-900 whitespace-nowrap">
+        <button type="button" onclick="goTopTab('rules')" class="py-3.5 border-b-2 border-transparent hover:text-slate-900 whitespace-nowrap cursor-pointer">
           Інструкція
         </button>
       </nav>
@@ -152,7 +167,7 @@
       <!-- Керування під час тесту -->
       <div id="header-actions" class="hidden flex items-center gap-2 sm:gap-3 py-1.5">
         <span id="cheat-badge" class="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded bg-red-600 text-white text-xs font-bold">
-          ⚠️ <span id="cheat-count">0</span>/2
+          ⚠️ <span id="cheat-count">0/2</span>
         </span>
         <span id="participant-chip" class="hidden xl:inline-block text-xs text-slate-500 font-medium"></span>
       </div>
@@ -164,15 +179,15 @@
     <div id="exam-alert-box" class="bg-[#fff2f4] border border-[#f5c2cb] rounded-md px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <p class="text-xs sm:text-sm text-[#b91c1c] leading-snug">
         <strong class="underline">Пробний НМТ-2026</strong> обмежений у часі. Таймер праворуч показує, скільки хвилин залишилося до кінця роботи. Вибравши відповідь, не забудьте натиснути "Зберегти відповідь".
-        <button type="button" onclick="dismissExamAlert()" class="font-bold underline ml-1 hover:text-red-900">Сховати</button>
+        <button type="button" onclick="dismissExamAlert()" class="font-bold underline ml-1 hover:text-red-900 cursor-pointer">Сховати</button>
       </p>
 
       <div class="flex items-center gap-3 shrink-0">
-        <button type="button" onclick="askFinishTest()" class="px-4 py-2 rounded bg-[#c8102e] hover:bg-[#a80d26] text-white font-semibold text-xs sm:text-sm shadow-sm transition">
+        <button type="button" onclick="askFinishTest()" class="px-4 py-2 rounded bg-[#c8102e] hover:bg-[#a80d26] text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer">
           Завершити роботу над тестом
         </button>
         <span id="timer-clock" class="font-mono text-sm sm:text-base font-bold text-[#c8102e]">60:00</span>
-        <button type="button" onclick="toggleTimerVisibility()" title="Показати / приховати таймер" class="w-8 h-8 rounded bg-[#c8102e] hover:bg-[#a80d26] text-white flex items-center justify-center text-xs transition">
+        <button type="button" onclick="toggleTimerVisibility()" title="Показати / приховати таймер" class="w-8 h-8 rounded bg-[#c8102e] hover:bg-[#a80d26] text-white flex items-center justify-center text-xs transition cursor-pointer">
           👁
         </button>
       </div>
@@ -214,9 +229,9 @@
         />
         <span>
           Я ознайомився(лася) та погоджуюся з
-          <button type="button" onclick="openLegalModal('terms')" class="text-[#c8102e] underline hover:text-[#a80d26] font-medium">Угодою користувача</button>
+          <button type="button" onclick="openLegalModal('terms')" class="text-[#c8102e] underline hover:text-[#a80d26] font-medium cursor-pointer">Угодою користувача</button>
           та
-          <button type="button" onclick="openLegalModal('privacy')" class="text-[#c8102e] underline hover:text-[#a80d26] font-medium">Політикою конфіденційності</button>
+          <button type="button" onclick="openLegalModal('privacy')" class="text-[#c8102e] underline hover:text-[#a80d26] font-medium cursor-pointer">Політикою конфіденційності</button>
         </span>
       </label>
 
@@ -234,6 +249,10 @@
 
     <!-- ЕКРАН 0: ПРАВИЛА ПРОХОДЖЕННЯ НМТ ТА ІНСТРУКЦІЯ -->
     <section id="screen-rules" class="hidden max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10 space-y-5 text-sm sm:text-[15px] text-slate-800 leading-relaxed">
+      <p>
+        Шановний учаснику / Шановна учаснице! Ви увійшли на персональну сторінку. <strong>Перевірте</strong>, будь ласка, чи зазначені в правому верхньому куті прізвище, ім'я, по батькові (за наявності) збігаються з Вашими. Якщо ні — повідомте про це старшого інструктора.
+      </p>
+
       <p>
         Якщо Ви вважатимете, що під час тестування було допущено порушення процедури проведення НМТ — до виходу з ТЕЦ подайте відповідальному за ТЕЦ апеляційну заяву щодо порушення процедури проведення тестування.
       </p>
@@ -287,16 +306,96 @@
       </p>
 
       <div class="pt-4 border-t border-slate-200">
-        <button onclick="acceptRules()" class="px-7 py-3.5 rounded-md bg-[#c8102e] hover:bg-[#a80d26] text-white font-bold text-sm sm:text-base shadow-sm transition">
+        <button type="button" onclick="acceptRules()" class="px-7 py-3.5 rounded-md bg-[#c8102e] hover:bg-[#a80d26] text-white font-bold text-sm sm:text-base shadow-sm transition cursor-pointer">
           Я погоджуюсь з правилами тесту
         </button>
       </div>
     </section>
 
-    <!-- ЕКРАН 1: СТАРТОВА СТОРІНКА -->
-    <section id="screen-start" class="hidden max-w-2xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-9">
+    <!-- ЕКРАН 1: СТАРТОВА СТОРІНКА (ВСТУПНІ ВИПРОБУВАННЯ / НАЛАШТУВАННЯ) -->
+    <section id="screen-start" class="hidden max-w-3xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-9 space-y-6">
+      <div class="border-b-2 border-[#c8102e] pb-2">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Вступні випробування</h2>
+      </div>
 
-            <button id="btn-next" onclick="navigateTo(activeIdx + 1)" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold disabled:opacity-40 disabled:pointer-events-none">
+      <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#c8102e] rounded-r-lg p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="text-xs font-semibold uppercase text-slate-500 mb-1">Математика • Повний варіант НМТ (22 завдання / 32 бали)</div>
+          <div class="text-sm sm:text-base font-extrabold text-slate-900">
+            НМТ, 11.12.2026 РОКУ, ЧАС ПОЧАТКУ: 19:22
+          </div>
+        </div>
+        <button type="button" onclick="startExam()" class="px-6 py-3 rounded-md bg-[#c8102e] hover:bg-[#a80d26] text-white font-bold text-xs sm:text-sm uppercase tracking-wide shadow-sm transition cursor-pointer">
+          ПЕРЕЙТИ ДО ТЕСТУ
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+        <div>
+          <label for="input-student" class="block text-xs font-bold uppercase text-slate-700 mb-1.5">
+            ПІБ учасника
+          </label>
+          <input
+            type="text"
+            id="input-student"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-[#0057b7] outline-none text-sm"
+            placeholder="Введіть ПІБ"
+            oninput="document.getElementById('err-student').classList.add('hidden')"
+          />
+          <p id="err-student" class="hidden text-xs font-semibold text-red-600 mt-1">Вкажіть ПІБ учасника.</p>
+        </div>
+
+        <div>
+          <label for="input-email" class="block text-xs font-bold uppercase text-slate-700 mb-1.5">
+            Email викладача для звіту
+          </label>
+          <input
+            type="email"
+            id="input-email"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-[#0057b7] outline-none text-sm"
+            placeholder="teacher@example.com"
+            oninput="document.getElementById('err-email').classList.add('hidden')"
+          />
+          <p id="err-email" class="hidden text-xs font-semibold text-red-600 mt-1">Вкажіть коректну електронну пошту.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЕКРАН 2: РОБОЧА ЗОНА ТЕСТУВАННЯ -->
+    <section id="screen-exam" class="hidden">
+      <div class="text-xs text-slate-500 mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-[#c8102e] font-semibold">Іспит</span> &gt; <span>Пробний НМТ-2026</span> &gt; <span class="font-semibold text-slate-700">Математика</span>
+        </div>
+        <button type="button" onclick="requestExamFullscreen()" class="text-xs text-slate-600 hover:text-slate-900 underline cursor-pointer">
+          ⛶ На весь екран
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- ЛІВА КОЛОНКА: ЗАВДАННЯ ТА ВАРІАНТИ ВІДПОВІДІ -->
+        <div class="lg:col-span-8 bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span id="badge-qnum" class="px-3 py-1 rounded bg-[#0057b7] text-white font-bold text-xs sm:text-sm">Завдання 1</span>
+              <span id="badge-qtype" class="text-xs font-medium text-slate-500">Вибір однієї відповіді (1 бал)</span>
+            </div>
+            <span id="badge-topic" class="text-xs bg-slate-100 text-slate-700 px-2.5 py-1 rounded font-medium">Тема</span>
+          </div>
+
+          <div id="box-question" class="text-base sm:text-[17px] text-slate-900 leading-relaxed mb-5"></div>
+          <div id="box-answers" class="mb-6"></div>
+
+          <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" id="btn-prev" onclick="navigateTo(activeIdx - 1)" class="px-4 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
+              ← Назад
+            </button>
+
+            <button type="button" onclick="saveAnswer()" class="px-5 py-2.5 rounded-lg bg-[#0057b7] hover:bg-[#004494] text-white text-sm font-bold shadow-sm transition cursor-pointer">
+              Зберегти відповідь
+            </button>
+
+            <button type="button" id="btn-next" onclick="navigateTo(activeIdx + 1)" class="px-4 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
               Далі →
             </button>
           </div>
@@ -307,6 +406,70 @@
         </div>
 
         <!-- ПРАВА ВЕРХНЯ ПАНЕЛЬ: ХІД ВИКОНАННЯ ЗАВДАНЬ -->
+        <aside class="lg:col-span-4 bg-white rounded-xl shadow-sm border border-slate-200 p-4 lg:sticky lg:top-20">
+          <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Завдання</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-blue-50 text-[#0057b7]">
+              Збережено: <strong id="count-saved">0</strong> / 22
+            </span>
+          </div>
+          <div id="grid-nav" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 mb-3"></div>
+          <div class="flex flex-wrap items-center gap-3 pt-2.5 border-t border-slate-100 text-[11px] text-slate-500">
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm border-2 border-slate-800 bg-white inline-block"></span> Поточне</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-slate-100 border border-slate-500 inline-block"></span> Збережено</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-white border border-slate-300 inline-block"></span> Не виконано</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ЕКРАН 3: РЕЗУЛЬТАТИ ТЕСТУВАННЯ -->
+    <section id="screen-result" class="hidden max-w-5xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-9">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0057b7]">Результат пробного НМТ з математики</span>
+          <h2 id="res-name" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Учасник</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Адреса звіту: <span id="res-email-target" class="font-semibold"></span></p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="openMailClientFallback()" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold transition cursor-pointer">
+            ✉️ Відкрити в поштовому клієнті
+          </button>
+          <button type="button" onclick="resetToStart()" class="px-4 py-2 rounded-xl bg-[#0057b7] hover:bg-[#004494] text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+            Пройти ще раз
+          </button>
+        </div>
+      </div>
+
+      <div id="mail-status-box" class="hidden mb-6 p-4 rounded-xl border text-sm font-medium flex items-start gap-3">
+        <span id="mail-status-icon" class="text-lg leading-none">⏳</span>
+        <div id="mail-status-text"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-7">
+        <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 text-center">
+          <div class="text-xs font-bold uppercase text-blue-800">Шкала НМТ (100–200)</div>
+          <div id="res-nmt-200" class="text-3xl font-extrabold text-[#0057b7] mt-1">—</div>
+          <div id="res-pass-status" class="text-xs text-slate-600 mt-1"></div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
+          <div class="text-xs font-bold uppercase text-slate-600">Тестовий бал</div>
+          <div id="res-raw-score" class="text-3xl font-extrabold text-slate-900 mt-1">0 / 32</div>
+          <div id="res-percent" class="text-xs text-slate-600 mt-1">0%</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
+          <div class="text-xs font-bold uppercase text-slate-600">Витрачений час</div>
+          <div id="res-duration" class="text-3xl font-extrabold text-slate-700 mt-1">00:00</div>
+          <div class="text-xs text-slate-500 mt-1">Ліміт: 60:00</div>
+        </div>
+      </div>
+
+      <h3 class="text-base font-extrabold text-slate-900 mb-3">Перевірка завдань:</h3>
+      <div id="res-details" class="space-y-3"></div>
+    </section>
+
+  </main>
+
   <!-- МОДАЛЬНЕ ВІКНО: ДОВІДКОВІ МАТЕРІАЛИ НМТ (ОФІЦІЙНИЙ PDF УЦОЯО + ТАБЛИЦІ) -->
   <div id="modal-ref" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-2 sm:p-4">
     <div class="bg-white rounded-2xl max-w-5xl w-full h-[90vh] flex flex-col shadow-2xl overflow-hidden">
@@ -315,21 +478,20 @@
           <span class="font-bold text-sm sm:text-base">Довідкові матеріали УЦОЯО (Математика)</span>
         </div>
         <div class="flex items-center gap-2">
-          <button id="tab-ref-pdf" onclick="switchRefTab('pdf')" class="px-3 py-1 rounded-lg bg-white text-[#0057b7] text-xs font-bold transition">
+          <button type="button" id="tab-ref-pdf" onclick="switchRefTab('pdf')" class="px-3 py-1 rounded-lg bg-white text-[#0057b7] text-xs font-bold transition cursor-pointer">
             📄 Офіційний PDF УЦОЯО
           </button>
-          <button id="tab-ref-html" onclick="switchRefTab('html')" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">
+          <button type="button" id="tab-ref-html" onclick="switchRefTab('html')" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition cursor-pointer">
             📐 Формули та таблиці (офлайн)
           </button>
-          <button onclick="closeRefModal()" class="ml-2 text-white/80 hover:text-white text-2xl leading-none px-1">&times;</button>
+          <button type="button" onclick="closeRefModal()" class="ml-2 text-white/80 hover:text-white text-2xl leading-none px-1 cursor-pointer">&times;</button>
         </div>
       </div>
 
-      <!-- Вкладка 1: Вбудований PDF УЦОЯО (без виходу з повноекранного режиму) -->
       <div id="ref-view-pdf" class="flex-1 flex flex-col bg-slate-100">
         <div class="px-4 py-2 bg-amber-50 border-b border-amber-200 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-2">
           <span>Джерело: <strong>testportal.gov.ua/wp-content/uploads/2022/04/ZNO_Math_dovidkovy-materialy.pdf</strong></span>
-          <button onclick="switchRefTab('html')" class="underline font-semibold text-blue-700">
+          <button type="button" onclick="switchRefTab('html')" class="underline font-semibold text-blue-700 cursor-pointer">
             Якщо PDF не завантажився — відкрити вбудовані формули →
           </button>
         </div>
@@ -341,7 +503,6 @@
         ></iframe>
       </div>
 
-      <!-- Вкладка 2: Повний офлайн-довідник усіх формул УЦОЯО -->
       <div id="modal-ref-content" class="hidden p-5 overflow-y-auto space-y-4 text-sm text-slate-800 flex-1"></div>
     </div>
   </div>
@@ -354,7 +515,7 @@
       </div>
       <h3 class="text-lg font-extrabold text-slate-900 mb-2">Зафіксовано порушення режиму тестування!</h3>
       <p id="violation-warn-text" class="text-sm text-slate-600 mb-5"></p>
-      <button onclick="returnToFullscreen()" class="w-full py-3 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-sm transition">
+      <button type="button" onclick="returnToFullscreen()" class="w-full py-3 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-sm transition cursor-pointer">
         Повернутися у повноекранний режим
       </button>
     </div>
@@ -376,16 +537,27 @@
       <p class="text-base sm:text-lg font-semibold text-white/75">
         Ваш результат: 0 балів.
       </p>
+
+      <p id="annulled-mail-note" class="text-xs sm:text-sm text-white/85"></p>
+
+      <div class="pt-2">
+        <button type="button" onclick="restartFromAnnulled()" class="px-6 py-2.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/30 text-white text-sm font-semibold transition cursor-pointer">
+          Спробувати ще раз
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- МОДАЛЬНЕ ВІКНО: УГОДА КОРИСТУВАЧА ТА ПОЛІТИКА КОНФІДЕНЦІЙНОСТІ -->
   <div id="modal-legal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-xl w-full max-h-[80vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="px-5 py-3.5 bg-[#0057b7] text-white flex items-center justify-between">
         <h3 id="legal-modal-title" class="font-bold text-sm sm:text-base">Угода користувача</h3>
-        <button type="button" onclick="closeLegalModal()" class="text-white/80 hover:text-white text-2xl leading-none px-1">&times;</button>
+        <button type="button" onclick="closeLegalModal()" class="text-white/80 hover:text-white text-2xl leading-none px-1 cursor-pointer">&times;</button>
       </div>
       <div id="legal-modal-body" class="p-5 overflow-y-auto space-y-3 text-sm text-slate-700 leading-relaxed"></div>
       <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
-        <button type="button" onclick="closeLegalModal()" class="px-4 py-2 rounded-lg bg-[#0057b7] hover:bg-[#004494] text-white text-sm font-semibold">
+        <button type="button" onclick="closeLegalModal()" class="px-4 py-2 rounded-lg bg-[#0057b7] hover:bg-[#004494] text-white text-sm font-semibold cursor-pointer">
           Зрозуміло
         </button>
       </div>
@@ -398,10 +570,10 @@
       <h3 class="text-lg font-extrabold text-slate-900 mb-2">Завершити роботу над тестом?</h3>
       <p id="confirm-text" class="text-sm text-slate-600 mb-5"></p>
       <div class="flex justify-end gap-3">
-        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 cursor-pointer">
           Повернутися
         </button>
-        <button onclick="completeExam()" class="px-4 py-2 rounded-xl bg-[#0057b7] hover:bg-[#004494] text-white text-sm font-bold">
+        <button type="button" onclick="completeExam()" class="px-4 py-2 rounded-xl bg-[#0057b7] hover:bg-[#004494] text-white text-sm font-bold cursor-pointer">
           Завершити і надіслати
         </button>
       </div>
@@ -410,7 +582,149 @@
 
   <script>
     // =========================================================================
-    // ДОВІДКОВІ МАТЕРІАЛИ УЦОЯО (ПОВНИЙ ЗМІСТ ОФІЦІЙНОГО PDF)
+    // КОНФІГУРАЦІЯ ТА ШКАЛА НМТ (100–200)
+    // =========================================================================
+    const DEFAULT_TEACHER_EMAIL = "nmt.math.report@example.com";
+
+    const NMT_SCALE_200 = {
+      0: null, 1: null, 2: null, 3: null, 4: null,
+      5: 100, 6: 108, 7: 115, 8: 123, 9: 128,
+      10: 133, 11: 137, 12: 140, 13: 143, 14: 145,
+      15: 147, 16: 149, 17: 150, 18: 151, 19: 152,
+      20: 154, 21: 156, 22: 158, 23: 160, 24: 162,
+      25: 165, 26: 168, 27: 172, 28: 175, 29: 179,
+      30: 184, 31: 190, 32: 200
+    };
+
+    // =========================================================================
+    // ФОРМАТУВАННЯ ФОРМУЛ БЕЗ СИМВОЛІВ $
+    // =========================================================================
+    function renderMathHtml(rawText) {
+      if (!rawText) return "";
+      let s = String(rawText).replace(/\$\$([\s\S]+?)\$\$/g, "$1").replace(/\$([^$]+?)\$/g, "$1");
+      s = s.replace(/\\displaystyle\s*/g, "");
+      s = s.replace(/\\left\(/g, "(").replace(/\\right\)/g, ")");
+      s = s.replace(/\\left\[/g, "[").replace(/\\right\]/g, "]");
+      s = s.replace(/\\left\|/g, "|").replace(/\\right\|/g, "|");
+      s = s.replace(/\{,\}/g, ",");
+      s = s.replace(/\\,/g, " ").replace(/\\;/g, " ");
+      s = s.replace(/\\cdot\b/g, "·").replace(/\\times\b/g, "×").replace(/\\pm\b/g, "±").replace(/\\mp\b/g, "∓");
+      s = s.replace(/\\ne\b/g, "≠").replace(/\\ge\b/g, "≥").replace(/\\le\b/g, "≤").replace(/\\approx\b/g, "≈");
+      s = s.replace(/\\pi\b/g, "π").replace(/\\alpha\b/g, "α").replace(/\\beta\b/g, "β").replace(/\\gamma\b/g, "γ").replace(/\\varphi\b/g, "φ");
+      s = s.replace(/\\vec\{([^}]+)\}/g, "<b>$1</b>⃗");
+      s = s.replace(/\\text\{([^}]+)\}/g, "$1");
+      s = s.replace(/\\operatorname\{([^}]+)\}/g, "$1");
+      s = s.replace(/\\ln\b/g, "ln").replace(/\\log\b/g, "log").replace(/\\sin\b/g, "sin").replace(/\\cos\b/g, "cos");
+
+      s = s.replace(/\\int_\{([^}]+)\}\^\{([^}]+)\}/g, (_, low, high) =>
+        `<span class="m-int"><span class="m-int-sign">∫</span><span class="m-int-lim"><span>${high}</span><span>${low}</span></span></span>`
+      );
+      s = s.replace(/\\int\b/g, `<span class="m-int"><span class="m-int-sign">∫</span></span>`);
+
+      for (let i = 0; i < 3; i++) {
+        s = s.replace(/\\d?frac\{([^{}]+)\}\{([^{}]+)\}/g, (_, num, den) =>
+          `<span class="m-frac"><span class="m-frac-top">${num}</span><span class="m-frac-bot">${den}</span></span>`
+        );
+      }
+
+      s = s.replace(/\\sqrt\[([^\]]+)\]\{([^}]+)\}/g, "<sup>$1</sup>√($2)");
+      s = s.replace(/\\sqrt\{([^}]+)\}/g, "√($1)");
+
+      s = s.replace(/\^\{([^}]+)\}/g, "<sup>$1</sup>");
+      s = s.replace(/\^([a-zA-Z0-9])/g, "<sup>$1</sup>");
+      s = s.replace(/_\{([^}]+)\}/g, "<sub>$1</sub>");
+      s = s.replace(/_([a-zA-Z0-9])/g, "<sub>$1</sub>");
+
+      return `<span class="font-serif tracking-wide">${s}</span>`;
+    }
+
+    // =========================================================================
+    // БАНК ЗАВДАНЬ З МАТЕМАТИКИ У ФОРМАТІ НМТ (22 ЗАВДАННЯ / 32 БАЛИ)
+    // =========================================================================
+    const MATH_NMT_QUESTIONS = [
+      { id: 1, type: "single", points: 1, topic: "Алгебра • Дроби та степені", question: "Обчисліть значення виразу $\\dfrac{3}{4} + \\dfrac{5}{6}$.", options: ["$\\dfrac{19}{12}$", "$\\dfrac{8}{10}$", "$\\dfrac{15}{24}$", "$1\\dfrac{1}{4}$", "$\\dfrac{7}{6}$"], correct: 0 },
+      { id: 2, type: "single", points: 1, topic: "Відсотки та пропорції", question: "У класі $25$ учнів, з них $20\\%$ відсутні через хворобу. Скільки учнів присутні на уроці?", options: ["$5$", "$15$", "$20$", "$22$", "$18$"], correct: 2 },
+      { id: 3, type: "single", points: 1, topic: "Лінійні рівняння", question: "Розв'яжіть рівняння $3(x - 2) = 2x + 5$.", options: ["$x = -1$", "$x = 1$", "$x = 11$", "$x = 7$", "$x = -11$"], correct: 2 },
+      { id: 4, type: "single", points: 1, topic: "Планіметрія • Трикутники", question: "Два кути трикутника дорівнюють $42^\\circ$ і $68^\\circ$. Знайдіть градусну міру третього кута.", options: ["$70^\\circ$", "$80^\\circ$", "$110^\\circ$", "$60^\\circ$", "$50^\\circ$"], correct: 0 },
+      { id: 5, type: "single", points: 1, topic: "Степені та корені", question: "Спростіть вираз $\\dfrac{a^7 \\cdot a^3}{a^4}$ ($a \\ne 0$).", options: ["$a^6$", "$a^{14}$", "$a^5$", "$a^2$", "$a^{10}$"], correct: 0 },
+      { id: 6, type: "single", points: 1, topic: "Квадратні рівняння", question: "Знайдіть менший корінь рівняння $x^2 - 5x + 6 = 0$.", options: ["$-3$", "$-2$", "$2$", "$3$", "$6$"], correct: 2 },
+      { id: 7, type: "single", points: 1, topic: "Функції та графіки", question: "Укажіть область визначення функції $y = \\sqrt{6 - 2x}$.", options: ["$(-\\infty; 3]$", "$[3; +\\infty)$", "$(-\\infty; 3)$", "$(-\\infty; -3]$", "$[0; 3]$"], correct: 0 },
+      { id: 8, type: "single", points: 1, topic: "Чотирикутники • Площі", question: "Основи трапеції дорівнюють $8\\text{ см}$ і $14\\text{ см}$, а висота — $6\\text{ см}$. Знайдіть площу трапеції.", options: ["$66\\text{ см}^2$", "$132\\text{ см}^2$", "$48\\text{ см}^2$", "$84\\text{ см}^2$", "$36\\text{ см}^2$"], correct: 0 },
+      { id: 9, type: "single", points: 1, topic: "Тригонометрія", question: "Обчисліть $\\cos\\left(\\dfrac{\\pi}{3}\\right) + \\sin\\left(\\dfrac{\\pi}{6}\\right)$.", options: ["$1$", "$\\dfrac{\\sqrt{3}}{2}$", "$\\sqrt{3}$", "$0$", "$\\dfrac{1}{2}$"], correct: 0 },
+      { id: 10, type: "single", points: 1, topic: "Логарифми", question: "Обчисліть $\\log_2 32 - \\log_2 4$.", options: ["$3$", "$8$", "$2$", "$4$", "$28$"], correct: 0 },
+      { id: 11, type: "single", points: 1, topic: "Прогресії", question: "У арифметичній прогресії $a_1 = 5$, різниця $d = 3$. Знайдіть $a_6$.", options: ["$20$", "$23$", "$18$", "$15$", "$21$"], correct: 0 },
+      { id: 12, type: "single", points: 1, topic: "Похідна функції", question: "Знайдіть похідну функції $f(x) = x^4 - 3x^2 + 7$.", options: ["$4x^3 - 6x$", "$4x^3 - 3x$", "$x^3 - 6x + 7$", "$4x^4 - 6x^2$", "$3x^2 - 6x$"], correct: 0 },
+      { id: 13, type: "single", points: 1, topic: "Інтеграл", question: "Обчисліть $\\displaystyle\\int_{0}^{2} 3x^2\\,dx$.", options: ["$8$", "$4$", "$6$", "$12$", "$2$"], correct: 0 },
+      { id: 14, type: "single", points: 1, topic: "Стереометрія", question: "Радіус основи циліндра дорівнює $3\\text{ см}$, а висота — $5\\text{ см}$. Знайдіть об'єм циліндра.", options: ["$45\\pi\\text{ см}^3$", "$15\\pi\\text{ см}^3$", "$30\\pi\\text{ см}^3$", "$75\\pi\\text{ см}^3$", "$9\\pi\\text{ см}^3$"], correct: 0 },
+      { id: 15, type: "single", points: 1, topic: "Ймовірність події", question: "У скриньці лежать $4$ червоні та $6$ синіх кульок. Яка ймовірність навмання витягнути червону кульку?", options: ["$0{,}4$", "$0{,}6$", "$0{,}25$", "$0{,}5$", "$0{,}16$"], correct: 0 },
+      {
+        id: 16,
+        type: "matching",
+        points: 3,
+        topic: "Установлення відповідності • Функції",
+        question: "Установіть відповідність між функцією (1–3) та властивістю її графіка (А–Д).",
+        leftItems: [
+          { num: "1", text: "$y = 2x - 4$" },
+          { num: "2", text: "$y = x^2 - 9$" },
+          { num: "3", text: "$y = \\dfrac{6}{x}$" }
+        ],
+        rightOptions: [
+          { letter: "А", text: "Перетинає вісь $Ox$ у точці $(2; 0)$" },
+          { letter: "Б", text: "Парабола, вершина якої $(0; -9)$" },
+          { letter: "В", text: "Гіпербола, вітки в I та III чвертях" },
+          { letter: "Г", text: "Пряма, паралельна осі $Ox$" },
+          { letter: "Д", text: "Парабола, напрямлена вітками вниз" }
+        ],
+        correctMap: { 0: 0, 1: 1, 2: 2 }
+      },
+      {
+        id: 17,
+        type: "matching",
+        points: 3,
+        topic: "Установлення відповідності • Геометрія",
+        question: "Установіть відповідність між геометричною фігурою (1–3) та її площею (А–Д).",
+        leftItems: [
+          { num: "1", text: "Квадрат зі стороною $6\\text{ см}$" },
+          { num: "2", text: "Прямокутник зі сторонами $5\\text{ см}$ і $8\\text{ см}$" },
+          { num: "3", text: "Трикутник з основою $10\\text{ см}$ і висотою $4\\text{ см}$" }
+        ],
+        rightOptions: [
+          { letter: "А", text: "$36\\text{ см}^2$" },
+          { letter: "Б", text: "$40\\text{ см}^2$" },
+          { letter: "В", text: "$20\\text{ см}^2$" },
+          { letter: "Г", text: "$24\\text{ см}^2$" },
+          { letter: "Д", text: "$12\\text{ см}^2$" }
+        ],
+        correctMap: { 0: 0, 1: 1, 2: 2 }
+      },
+      {
+        id: 18,
+        type: "matching",
+        points: 3,
+        topic: "Установлення відповідності • Вирази",
+        question: "Установіть відповідність між виразом (1–3) та його значенням (А–Д).",
+        leftItems: [
+          { num: "1", text: "$2^4 + 3^2$" },
+          { num: "2", text: "$\\sqrt{81} - \\sqrt{16}$" },
+          { num: "3", text: "$0{,}5 \\cdot 14$" }
+        ],
+        rightOptions: [
+          { letter: "А", text: "$25$" },
+          { letter: "Б", text: "$5$" },
+          { letter: "В", text: "$7$" },
+          { letter: "Г", text: "$11$" },
+          { letter: "Д", text: "$13$" }
+        ],
+        correctMap: { 0: 0, 1: 1, 2: 2 }
+      },
+      { id: 19, type: "short", points: 2, topic: "Коротка відповідь • Рівняння", question: "Розв'яжіть рівняння $5x - 15 = 35$. Впишіть значення $x$.", correctValues: ["10"] },
+      { id: 20, type: "short", points: 2, topic: "Коротка відповідь • Геометрія", question: "Периметр квадрата дорівнює $36\\text{ см}$. Знайдіть його площу (у $\\text{см}^2$).", correctValues: ["81"] },
+      { id: 21, type: "short", points: 2, topic: "Коротка відповідь • Текстова задача", question: "Турист пройшов $18\\text{ км}$, що становить $\\dfrac{3}{5}$ усього маршруту. Яка довжина всього маршруту (у $\\text{км}$)?", correctValues: ["30"] },
+      { id: 22, type: "short", points: 2, topic: "Коротка відповідь • Алгебра", question: "Обчисліть значення виразу $a^2 - 4ab + 4b^2$ при $a = 12$ і $b = 1$.", correctValues: ["100"] }
+    ];
+
+    // =========================================================================
+    // ДОВІДКОВІ МАТЕРІАЛИ УЦОЯО
     // =========================================================================
     function populateRefModal() {
       const box = document.getElementById("modal-ref-content");
@@ -423,25 +737,20 @@
           <p>${renderMathHtml("• Логарифми: $a^{\\log_a b} = b$; $\\log_a(xy) = \\log_a x + \\log_a y$; $\\log_a\\left(\\dfrac{x}{y}\\right) = \\log_a x - \\log_a y$; $\\log_a x^k = k\\log_a x$; $\\log_{a^k} x = \\dfrac{1}{k}\\log_a x$.")}</p>
           <p>${renderMathHtml("• Арифметична прогресія: $a_n = a_1 + d(n - 1)$, $S_n = \\dfrac{a_1 + a_n}{2} \\cdot n = \\dfrac{2a_1 + d(n-1)}{2} \\cdot n$.")}</p>
           <p>${renderMathHtml("• Геометрична прогресія: $b_n = b_1 \\cdot q^{n-1}$, $S_n = \\dfrac{b_1(q^n - 1)}{q - 1}$ ($q \\ne 1$), сума нескінченної ($|q| < 1$): $S = \\dfrac{b_1}{1 - q}$.")}</p>
-          <p>${renderMathHtml("• Комбінаторика та ймовірність: $P_n = n!$, $A_n^k = \\dfrac{n!}{(n-k)!}$, $C_n^k = \\dfrac{n!}{k!(n-k)!}$, $P(A) = \\dfrac{m}{n}$.")}</p>
         </div>
 
         <div class="bg-indigo-50/60 p-4 rounded-xl border border-indigo-200 space-y-2">
           <h4 class="font-bold text-indigo-900 border-b border-indigo-200 pb-1">2. Тригонометрія, похідна та інтеграл</h4>
           <p>${renderMathHtml("• Основні тотожності: $\\sin^2\\alpha + \\cos^2\\alpha = 1$; $1 + \\text{tg}^2\\alpha = \\dfrac{1}{\\cos^2\\alpha}$; $\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$; $\\cos 2\\alpha = \\cos^2\\alpha - \\sin^2\\alpha$.")}</p>
-          <p>${renderMathHtml("• Формули додавання: $\\sin(\\alpha \\pm \\beta) = \\sin\\alpha\\cos\\beta \\pm \\cos\\alpha\\sin\\beta$; $\\cos(\\alpha \\pm \\beta) = \\cos\\alpha\\cos\\beta \\mp \\sin\\alpha\\sin\\beta$.")}</p>
-          <p>${renderMathHtml("• Таблиця похідних: $(C)' = 0$; $(x^n)' = nx^{n-1}$; $(\\sqrt{x})' = \\dfrac{1}{2\\sqrt{x}}$; $(e^x)' = e^x$; $(a^x)' = a^x \\ln a$; $(\\ln x)' = \\dfrac{1}{x}$; $(\\sin x)' = \\cos x$; $(\\cos x)' = -\\sin x$.")}</p>
-          <p>${renderMathHtml("• Правила диференціювання: $(u \\pm v)' = u' \\pm v'$; $(uv)' = u'v + uv'$; $\\left(\\dfrac{u}{v}\\right)' = \\dfrac{u'v - uv'}{v^2}$.")}</p>
+          <p>${renderMathHtml("• Таблиця похідних: $(C)' = 0$; $(x^n)' = nx^{n-1}$; $(\\sqrt{x})' = \\dfrac{1}{2\\sqrt{x}}$; $(e^x)' = e^x$; $(\\ln x)' = \\dfrac{1}{x}$; $(\\sin x)' = \\cos x$; $(\\cos x)' = -\\sin x$.")}</p>
           <p>${renderMathHtml("• Первісна та інтеграл: $\\int x^n\\,dx = \\dfrac{x^{n+1}}{n+1} + C$ ($n \\ne -1$); $\\displaystyle\\int_{a}^{b} f(x)\\,dx = F(b) - F(a)$.")}</p>
         </div>
 
         <div class="bg-blue-50/60 p-4 rounded-xl border border-blue-200 space-y-2">
           <h4 class="font-bold text-blue-900 border-b border-blue-200 pb-1">3. Геометрія та координати</h4>
-          <p>${renderMathHtml("• Трикутник: $S = \\dfrac{1}{2}ah_a = \\dfrac{1}{2}ab\\sin\\gamma = \\sqrt{p(p-a)(p-b)(p-c)}$; теорема косинусів: $c^2 = a^2 + b^2 - 2ab\\cos\\gamma$; теорема синусів: $\\dfrac{a}{\\sin\\alpha} = \\dfrac{b}{\\sin\\beta} = \\dfrac{c}{\\sin\\gamma} = 2R$.")}</p>
-          <p>${renderMathHtml("• Прямокутний трикутник: $c^2 = a^2 + b^2$; $h_c^2 = a_c \\cdot b_c$; $a^2 = c \\cdot a_c$.")}</p>
+          <p>${renderMathHtml("• Трикутник: $S = \\dfrac{1}{2}ah_a = \\dfrac{1}{2}ab\\sin\\gamma$; теорема косинусів: $c^2 = a^2 + b^2 - 2ab\\cos\\gamma$; теорема синусів: $\\dfrac{a}{\\sin\\alpha} = \\dfrac{b}{\\sin\\beta} = \\dfrac{c}{\\sin\\gamma} = 2R$.")}</p>
           <p>${renderMathHtml("• Чотирикутники та коло: $S_{\\text{пар}} = ab\\sin\\alpha$; $S_{\\text{ромба}} = \\dfrac{1}{2}d_1 d_2$; $S_{\\text{трап}} = \\dfrac{a+b}{2}h$; $L = 2\\pi R$; $S_{\\text{круга}} = \\pi R^2$.")}</p>
-          <p>${renderMathHtml("• Стереометрія: $V_{\\text{призми}} = S_{\\text{осн}}h$; $V_{\\text{пір}} = \\dfrac{1}{3}S_{\\text{осн}}h$; $V_{\\text{цил}} = \\pi R^2 h$, $S_{\\text{біч.цил}} = 2\\pi Rh$; $V_{\\text{кон}} = \\dfrac{1}{3}\\pi R^2 h$, $S_{\\text{біч.кон}} = \\pi Rl$; $V_{\\text{кулі}} = \\dfrac{4}{3}\\pi R^3$, $S_{\\text{сф}} = 4\\pi R^2$.")}</p>
-          <p>${renderMathHtml("• Координати та вектори: $|\\vec{a}| = \\sqrt{x^2 + y^2 + z^2}$; $\\vec{a} \\cdot \\vec{b} = x_1 x_2 + y_1 y_2 + z_1 z_2 = |\\vec{a}||\\vec{b}|\\cos\\varphi$.")}</p>
+          <p>${renderMathHtml("• Стереометрія: $V_{\\text{призми}} = S_{\\text{осн}}h$; $V_{\\text{пір}} = \\dfrac{1}{3}S_{\\text{осн}}h$; $V_{\\text{цил}} = \\pi R^2 h$, $S_{\\text{біч.цил}} = 2\\pi Rh$; $V_{\\text{кон}} = \\dfrac{1}{3}\\pi R^2 h$; $V_{\\text{кулі}} = \\dfrac{4}{3}\\pi R^3$, $S_{\\text{сф}} = 4\\pi R^2$.")}</p>
         </div>
       `;
     }
@@ -455,14 +764,14 @@
       if (tab === "pdf") {
         pdfView.classList.remove("hidden");
         htmlView.classList.add("hidden");
-        btnPdf.className = "px-3 py-1 rounded-lg bg-white text-[#0057b7] text-xs font-bold transition";
-        btnHtml.className = "px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition";
+        btnPdf.className = "px-3 py-1 rounded-lg bg-white text-[#0057b7] text-xs font-bold transition cursor-pointer";
+        btnHtml.className = "px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition cursor-pointer";
       } else {
         populateRefModal();
         pdfView.classList.add("hidden");
         htmlView.classList.remove("hidden");
-        btnHtml.className = "px-3 py-1 rounded-lg bg-white text-[#0057b7] text-xs font-bold transition";
-        btnPdf.className = "px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition";
+        btnHtml.className = "px-3 py-1 rounded-lg bg-white text-[#0057b7] text-xs font-bold transition cursor-pointer";
+        btnPdf.className = "px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition cursor-pointer";
       }
     }
 
@@ -470,7 +779,7 @@
     // СТАН ТЕСТУВАННЯ ТА КОНТРОЛЬ ПОВНОЕКРАННОГО РЕЖИМУ (АНТИЧИТ)
     // =========================================================================
     let studentFullName = "";
-    let teacherEmail = "";
+    let teacherEmail = DEFAULT_TEACHER_EMAIL;
     let activeIdx = 0;
     let savedStore = new Array(MATH_NMT_QUESTIONS.length).fill(null);
     let currentDraft = null;
@@ -481,7 +790,6 @@
     let lastEmailSubject = "";
     let lastEmailBody = "";
 
-    // Античит: відстеження виходу з повноекранного режиму та зміни вкладки
     let examIsActive = false;
     let violationCount = 0;
     const MAX_VIOLATIONS = 2;
@@ -505,7 +813,6 @@
     function registerViolation(reasonText) {
       if (!examIsActive) return;
       const now = Date.now();
-      // Захист від подвійного спрацьовування (fullscreenchange + blur одночасно)
       if (now - lastViolationTs < 900) return;
       lastViolationTs = now;
 
@@ -517,7 +824,6 @@
       if (violationCount >= MAX_VIOLATIONS) {
         annulExamForCheating(reasonText);
       } else {
-        const left = MAX_VIOLATIONS - violationCount;
         document.getElementById("violation-warn-text").innerHTML =
           `Причина: <strong>${reasonText}</strong>.<br>Це попередження <strong>${violationCount} із ${MAX_VIOLATIONS}</strong>. При наступному виході з повноекранного режиму або перемиканні вкладки тест буде негайно анульовано (0 балів).`;
         document.getElementById("modal-violation-warn").classList.remove("hidden");
@@ -537,6 +843,7 @@
       document.getElementById("modal-confirm").classList.add("hidden");
       document.getElementById("screen-exam").classList.add("hidden");
       document.getElementById("header-actions").classList.add("hidden");
+      document.getElementById("exam-alert-strip").classList.add("hidden");
       document.getElementById("screen-annulled").classList.remove("hidden");
       exitExamFullscreen();
 
@@ -568,7 +875,7 @@
         "Рейтинговий бал НМТ": "0 балів (Анульовано)",
         "Причина": lastReason,
         "Дата та час": new Date().toLocaleString("uk-UA")
-      });
+      }, true);
     }
 
     function restartFromAnnulled() {
@@ -657,17 +964,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function openIntroSessionScreen() {
-      document.getElementById("screen-start").classList.add("hidden");
-      document.getElementById("screen-intro-session").classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function backFromIntroSession() {
-      document.getElementById("screen-intro-session").classList.add("hidden");
-      document.getElementById("screen-start").classList.remove("hidden");
-    }
-
     function dismissExamAlert() {
       document.getElementById("exam-alert-box").classList.add("hidden");
     }
@@ -685,15 +981,18 @@
       } else if (tabName === "rules") {
         document.getElementById("screen-nmt2026").classList.add("hidden");
         document.getElementById("screen-start").classList.add("hidden");
-        document.getElementById("screen-intro-session").classList.add("hidden");
         document.getElementById("screen-exam").classList.add("hidden");
         document.getElementById("exam-alert-strip").classList.add("hidden");
         document.getElementById("screen-rules").classList.remove("hidden");
       } else if (tabName === "exam") {
+        document.getElementById("screen-rules").classList.add("hidden");
         if (examIsActive) {
-          document.getElementById("screen-rules").classList.add("hidden");
           document.getElementById("screen-exam").classList.remove("hidden");
           document.getElementById("exam-alert-strip").classList.remove("hidden");
+        } else if (studentFullName) {
+          document.getElementById("screen-start").classList.remove("hidden");
+        } else {
+          document.getElementById("screen-nmt2026").classList.remove("hidden");
         }
       }
     }
@@ -727,7 +1026,6 @@
       document.getElementById("cheat-badge").classList.add("hidden");
       document.getElementById("cheat-count").textContent = `0/${MAX_VIOLATIONS}`;
       document.getElementById("screen-start").classList.add("hidden");
-      document.getElementById("screen-intro-session").classList.add("hidden");
       document.getElementById("screen-result").classList.add("hidden");
       document.getElementById("screen-annulled").classList.add("hidden");
       document.getElementById("screen-exam").classList.remove("hidden");
@@ -782,6 +1080,7 @@
         if (ok) savedCount++;
 
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.className = "q-nav-pill";
         if (ok) btn.classList.add("saved");
         if (idx === activeIdx) btn.classList.add("current");
@@ -817,13 +1116,7 @@
         document.getElementById("badge-qtype").textContent = "Коротка письмова відповідь (2 бали)";
       }
 
-      // Форматування системи рівнянь якщо є
-      let qHtml = q.question.replace(
-        /\\begin\{cases\}\s*([^\\]+?)\s*\\\\\s*([^\\]+?)\s*\\end\{cases\}/g,
-        (_, eq1, eq2) => `<span class="inline-flex items-center align-middle mx-1"><span class="text-2xl font-light mr-1">{</span><span class="inline-flex flex-col text-left leading-snug"><span>${eq1}</span><span>${eq2}</span></span></span>`
-      );
-
-      document.getElementById("box-question").innerHTML = `<p>${renderMathHtml(qHtml)}</p>`;
+      document.getElementById("box-question").innerHTML = `<p>${renderMathHtml(q.question)}</p>`;
       renderAnswerWidget(q);
 
       document.getElementById("btn-prev").disabled = idx === 0;
@@ -967,8 +1260,8 @@
       setTimeout(() => toast.classList.add("hidden"), 1600);
     }
 
-    function openRefModal() {
-      switchRefTab("pdf");
+    function openRefModal(defaultTab = "pdf") {
+      switchRefTab(defaultTab);
       document.getElementById("modal-ref").classList.remove("hidden");
     }
 
@@ -977,7 +1270,6 @@
     }
 
     function askFinishTest() {
-      // Автозбереження поточної чернетки перед завершенням
       const q = MATH_NMT_QUESTIONS[activeIdx];
       if (q.type === "single" && currentDraft !== null && currentDraft !== undefined) {
         savedStore[activeIdx] = currentDraft;
@@ -996,16 +1288,16 @@
       document.getElementById("confirm-text").textContent =
         `Ви зберегли відповіді на ${done} із ${MATH_NMT_QUESTIONS.length} завдань. Після завершення результат буде автоматично надіслано на пошту ${teacherEmail}.`;
       document.getElementById("modal-confirm").classList.remove("hidden");
-    function annullExamForCheating(lastReason) {
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("modal-confirm").classList.add("hidden");
+    }
+
+    function completeExam() {
+      closeConfirmModal();
       examIsActive = false;
       clearInterval(timerHandle);
-      document.getElementById("modal-violation-warn").classList.add("hidden");
-      document.getElementById("modal-ref").classList.add("hidden");
-      document.getElementById("modal-confirm").classList.add("hidden");
-      document.getElementById("screen-exam").classList.add("hidden");
-      document.getElementById("header-actions").classList.add("hidden");
-      document.getElementById("exam-alert-strip").classList.add("hidden");
-      document.getElementById("screen-annulled").classList.remove("hidden");
       exitExamFullscreen();
 
       const elapsed = Math.floor((Date.now() - examStartMs) / 1000);
@@ -1109,7 +1401,6 @@
       document.getElementById("res-percent").textContent = `${pct}% правильних`;
       document.getElementById("res-duration").textContent = durationStr;
 
-      // Формуємо текст листа та відправляємо на електронну пошту
       lastEmailSubject = `Результат пробного НМТ з математики — ${studentFullName} (${nmt200} / ${rawPoints} б.)`;
       lastEmailBody = [
         `ПРОТОКОЛ ПРОБНОГО НМТ З МАТЕМАТИКИ`,
@@ -1133,17 +1424,20 @@
         "Час виконання": durationStr,
         "Дата та час": new Date().toLocaleString("uk-UA"),
         "Протокол відповідей": emailLines.join(" || ")
-      });
+      }, false);
     }
 
-    async function sendResultByEmail(recipientEmail, formPayload) {
+    async function sendResultByEmail(recipientEmail, formPayload, silentMode = false) {
       const box = document.getElementById("mail-status-box");
       const icon = document.getElementById("mail-status-icon");
       const text = document.getElementById("mail-status-text");
 
-      box.className = "mb-6 p-4 rounded-xl border bg-amber-50 border-amber-200 text-amber-900 text-sm font-medium flex items-start gap-3";
-      icon.textContent = "⏳";
-      text.innerHTML = `Надсилання листа з результатами на адресу <strong>${recipientEmail}</strong>...`;
+      if (!silentMode) {
+        box.className = "mb-6 p-4 rounded-xl border bg-amber-50 border-amber-200 text-amber-900 text-sm font-medium flex items-start gap-3";
+        icon.textContent = "⏳";
+        text.innerHTML = `Надсилання листа з результатами на адресу <strong>${recipientEmail}</strong>...`;
+        box.classList.remove("hidden");
+      }
 
       try {
         const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipientEmail)}`, {
@@ -1155,17 +1449,21 @@
           body: JSON.stringify(formPayload)
         });
 
-        if (response.ok) {
-          box.className = "mb-6 p-4 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-900 text-sm font-medium flex items-start gap-3";
-          icon.textContent = "✅";
-          text.innerHTML = `Протокол тестування успішно відправлено на пошту <strong>${recipientEmail}</strong>! <span class="block text-xs text-emerald-700 mt-1">Примітка: при першому використанні цієї пошти сервіс FormSubmit надсилає лист-підтвердження (натисніть «Activate Form» у вхідних).</span>`;
-        } else {
-          throw new Error("Server error");
+        if (!silentMode) {
+          if (response.ok) {
+            box.className = "mb-6 p-4 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-900 text-sm font-medium flex items-start gap-3";
+            icon.textContent = "✅";
+            text.innerHTML = `Протокол тестування успішно відправлено на пошту <strong>${recipientEmail}</strong>! <span class="block text-xs text-emerald-700 mt-1">Примітка: при першому використанні цієї пошти сервіс FormSubmit надсилає лист-підтвердження (натисніть «Activate Form» у вхідних).</span>`;
+          } else {
+            throw new Error("Server error");
+          }
         }
       } catch (err) {
-        box.className = "mb-6 p-4 rounded-xl border bg-blue-50 border-blue-200 text-blue-900 text-sm font-medium flex items-start gap-3";
-        icon.textContent = "✉️";
-        text.innerHTML = `Автоматична відправка заблокована мережею або локальним режимом. Натисніть кнопку <strong>«Відкрити в поштовому клієнті»</strong> праворуч, щоб миттєво відправити готовий лист на <strong>${recipientEmail}</strong>.`;
+        if (!silentMode) {
+          box.className = "mb-6 p-4 rounded-xl border bg-blue-50 border-blue-200 text-blue-900 text-sm font-medium flex items-start gap-3";
+          icon.textContent = "✉️";
+          text.innerHTML = `Автоматична відправка заблокована мережею або локальним режимом. Натисніть кнопку <strong>«Відкрити в поштовому клієнті»</strong> праворуч, щоб миттєво відправити готовий лист на <strong>${recipientEmail}</strong>.`;
+        }
       }
     }
 
