@@ -321,7 +321,7 @@
       <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#c8102e] rounded-r-lg p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
           <div class="text-xs font-semibold uppercase text-slate-500 mb-1">Математика • Повний варіант НМТ (22 завдання / 32 бали)</div>
-          <div class="text-sm sm:text-base font-extrabold text-slate-900">
+          <div id="session-datetime-label" class="text-sm sm:text-base font-extrabold text-slate-900">
             НМТ, 11.12.2026 РОКУ, ЧАС ПОЧАТКУ: 19:22
           </div>
         </div>
@@ -611,6 +611,7 @@
       s = s.replace(/\\cdot\b/g, "·").replace(/\\times\b/g, "×").replace(/\\pm\b/g, "±").replace(/\\mp\b/g, "∓");
       s = s.replace(/\\ne\b/g, "≠").replace(/\\ge\b/g, "≥").replace(/\\le\b/g, "≤").replace(/\\approx\b/g, "≈");
       s = s.replace(/\\pi\b/g, "π").replace(/\\alpha\b/g, "α").replace(/\\beta\b/g, "β").replace(/\\gamma\b/g, "γ").replace(/\\varphi\b/g, "φ");
+      s = s.replace(/\^\{?\\circ\}?/g, "°").replace(/\\circ\b/g, "°");
       s = s.replace(/\\vec\{([^}]+)\}/g, "<b>$1</b>⃗");
       s = s.replace(/\\text\{([^}]+)\}/g, "$1");
       s = s.replace(/\\operatorname\{([^}]+)\}/g, "$1");
@@ -899,8 +900,22 @@
       if (DEFAULT_TEACHER_EMAIL) {
         document.getElementById("input-email").value = DEFAULT_TEACHER_EMAIL;
       }
+      updateSessionDateTimeLabel();
+      setInterval(updateSessionDateTimeLabel, 15000);
       updateNmt2026ConfirmState();
     });
+
+    function updateSessionDateTimeLabel() {
+      const el = document.getElementById("session-datetime-label");
+      if (!el) return;
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const yyyy = now.getFullYear();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const min = String(now.getMinutes()).padStart(2, "0");
+      el.textContent = `НМТ, ${dd}.${mm}.${yyyy} РОКУ, ЧАС ПОЧАТКУ: ${hh}:${min}`;
+    }
 
     function updateNmt2026ConfirmState() {
       const pib = document.getElementById("nmt2026-pib").value.trim();
