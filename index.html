@@ -10,68 +10,68 @@
     body {
       font-family: 'Inter', sans-serif;
       background-color: #f4f6f9;
-      color: #1e293b;
-    }
-
-    /* Фірмова палітра probne-nmt.osvita.ua */
+    /* Фірмова палітра probne-nmt.osvita.ua та НМТ-2026 */
     .osvita-topbar {
-      background: linear-gradient(90deg, #0057b7 0%, #004494 100%);
-      color: #ffffff;
+      background-color: #ffffff;
+      color: #334155;
+      border-bottom: 1px solid #e2e8f0;
     }
 
     .osvita-accent-yellow {
-      background-color: #ffd700;
-      color: #0f172a;
+      background-color: #c8102e;
+      color: #ffffff;
     }
 
     /* Навігаційна плитка номерів завдань */
     .q-nav-pill {
-      width: 34px;
-      height: 34px;
+      min-width: 44px;
+      height: 36px;
+      padding: 0 8px;
       font-size: 13px;
       font-weight: 600;
-      border-radius: 6px;
+      border-radius: 4px;
       border: 1px solid #cbd5e1;
       background-color: #ffffff;
-      color: #475569;
+      color: #334155;
       transition: all 0.15s ease;
     }
 
     .q-nav-pill:hover {
-      border-color: #0057b7;
-      background-color: #eff6ff;
+      border-color: #c8102e;
+      background-color: #fff5f7;
     }
 
     .q-nav-pill.saved {
-      background-color: #dcfce7;
-      border-color: #22c55e;
-      color: #15803d;
+      background-color: #f1f5f9;
+      border-color: #64748b;
+      color: #0f172a;
     }
 
     .q-nav-pill.current {
-      background-color: #0057b7;
-      border-color: #004494;
-      color: #ffffff;
-      box-shadow: 0 0 0 2px rgba(0, 87, 183, 0.25);
+      background-color: #ffffff;
+      border-color: #1e293b;
+      border-width: 2px;
+      color: #0f172a;
+      font-weight: 700;
     }
 
-    /* Варіанти вибору як на osvita.ua */
+    /* Варіанти вибору у стилі бланку НМТ */
     .osvita-choice {
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      background-color: #ffffff;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background-color: transparent;
       transition: all 0.14s ease;
       cursor: pointer;
     }
 
     .osvita-choice:hover {
-      border-color: #60a5fa;
       background-color: #f8fafc;
+      border-color: #e2e8f0;
     }
 
     .osvita-choice.active {
-      border-color: #0057b7;
-      background-color: #eff6ff;
+      background-color: #fff5f7;
+      border-color: #c8102e;
     }
 
     /* Матриця відповідностей */
@@ -131,158 +131,170 @@
     }
     .m-int-lim {
       display: inline-flex;
-      flex-direction: column;
-      font-size: 0.7em;
-      line-height: 1.05;
-      margin-left: 1px;
-    }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col">
-
-  <!-- ВЕРХНЯ ПАНЕЛЬ ЗА ЗРАЗКОМ PROBNE-NMT.OSVITA.UA -->
-  <header class="osvita-topbar shadow-md sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg osvita-accent-yellow flex items-center justify-center font-extrabold text-base shadow-sm">
-          НМТ
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-bold text-sm sm:text-base tracking-tight">ПРОБНИЙ НМТ • МАТЕМАТИКА</span>
-            <span class="hidden md:inline-block text-[11px] bg-white/15 px-2 py-0.5 rounded font-medium">Формат УЦОЯО / osvita.ua</span>
-          </div>
-          <p class="text-xs text-blue-100">Обов'язковий предмет • 22 завдання (макс. 32 бали • шкала 100–200)</p>
-        </div>
-      </div>
+  <!-- ВЕРХНЯ ПАНЕЛЬ ЗА ЗРАЗКОМ ІСПИТ НМТ-2026 -->
+  <header class="osvita-topbar shadow-sm sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+      <nav class="flex items-center gap-5 sm:gap-7 text-xs sm:text-sm font-medium text-slate-600 overflow-x-auto">
+        <button type="button" onclick="goTopTab('exam')" id="top-tab-exam" class="py-3.5 border-b-2 border-[#c8102e] text-[#c8102e] font-semibold whitespace-nowrap">
+          Іспит
+        </button>
+        <button type="button" onclick="goTopTab('ref-pdf')" class="py-3.5 border-b-2 border-transparent hover:text-slate-900 whitespace-nowrap">
+          Математика: довідкові матеріали
+        </button>
+        <button type="button" onclick="goTopTab('ref-html')" class="py-3.5 border-b-2 border-transparent hover:text-slate-900 whitespace-nowrap">
+          Формули та таблиці
+        </button>
+        <button type="button" onclick="goTopTab('rules')" class="py-3.5 border-b-2 border-transparent hover:text-slate-900 whitespace-nowrap">
+          Інструкція
+        </button>
+      </nav>
 
       <!-- Керування під час тесту -->
-      <div id="header-actions" class="hidden flex items-center gap-2 sm:gap-3">
-        <button onclick="openRefModal()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/30 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition">
-          <span>📐</span>
-          <span>Довідкові матеріали</span>
-        </button>
-
-        <div class="px-3 py-1.5 rounded-lg bg-blue-950/60 border border-blue-400/30 font-mono text-xs sm:text-sm font-bold flex items-center gap-1.5">
-          <span>⏱</span>
-          <span id="timer-clock">60:00</span>
-        </div>
-
-        <button onclick="askFinishTest()" class="px-3.5 py-1.5 rounded-lg osvita-accent-yellow hover:brightness-95 font-bold text-xs sm:text-sm shadow-sm transition">
-          Завершити тестування
-        </button>
+      <div id="header-actions" class="hidden flex items-center gap-2 sm:gap-3 py-1.5">
+        <span id="cheat-badge" class="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded bg-red-600 text-white text-xs font-bold">
+          ⚠️ <span id="cheat-count">0</span>/2
+        </span>
+        <span id="participant-chip" class="hidden xl:inline-block text-xs text-slate-500 font-medium"></span>
       </div>
     </div>
   </header>
 
-  <!-- ОСНОВНИЙ КОНТЕЙНЕР -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
-
-    <!-- ЕКРАН 1: СТАРТОВА СТОРІНКА -->
-    <section id="screen-start" class="max-w-2xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-9">
-      <div class="flex items-center gap-2 mb-4">
-        <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider">Онлайн-тестування</span>
-        <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-semibold">Математика</span>
-      </div>
-
-      <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3">
-        Пробний тест НМТ з математики
-      </h1>
-      <p class="text-sm sm:text-base text-slate-600 mb-6 leading-relaxed">
-        Тренажер відтворює структуру реального блоку НМТ з математики за зразком освітнього порталу <strong>osvita.ua</strong>: завдання з вибором однієї правильної відповіді, завдання на встановлення відповідності («логічні пари») та завдання відкритої форми з короткою відповіддю.
+  <!-- ЧЕРВОНИЙ БАНЕР-ПІДКАЗКА ІЗ ТАЙМЕРОМ ТА КНОПКОЮ ЗАВЕРШЕННЯ (ЯК НА СКРІНШОТІ) -->
+  <div id="exam-alert-strip" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4">
+    <div id="exam-alert-box" class="bg-[#fff2f4] border border-[#f5c2cb] rounded-md px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <p class="text-xs sm:text-sm text-[#b91c1c] leading-snug">
+        <strong class="underline">Пробний НМТ-2026</strong> обмежений у часі. Таймер праворуч показує, скільки хвилин залишилося до кінця роботи. Вибравши відповідь, не забудьте натиснути "Зберегти відповідь".
+        <button type="button" onclick="dismissExamAlert()" class="font-bold underline ml-1 hover:text-red-900">Сховати</button>
       </p>
 
-      <!-- Характеристика тесту -->
-      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
-        <div class="bg-white p-3 rounded-lg border border-slate-200">
-          <div class="text-xs text-slate-500">Усього завдань</div>
-          <div class="text-lg font-extrabold text-slate-900 mt-0.5">22</div>
-          <div class="text-[11px] text-slate-400">15 + 3 + 4</div>
-        </div>
-        <div class="bg-white p-3 rounded-lg border border-slate-200">
-          <div class="text-xs text-slate-500">Макс. тестовий бал</div>
-          <div class="text-lg font-extrabold text-blue-700 mt-0.5">32 бали</div>
-          <div class="text-[11px] text-slate-400">Поріг склав: 5 балів</div>
-        </div>
-        <div class="bg-white p-3 rounded-lg border border-slate-200">
-          <div class="text-xs text-slate-500">Час виконання</div>
-          <div class="text-lg font-extrabold text-slate-900 mt-0.5">60 хв</div>
-          <div class="text-[11px] text-slate-400">Шкала 100–200</div>
-        </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <button type="button" onclick="askFinishTest()" class="px-4 py-2 rounded bg-[#c8102e] hover:bg-[#a80d26] text-white font-semibold text-xs sm:text-sm shadow-sm transition">
+          Завершити роботу над тестом
+        </button>
+        <span id="timer-clock" class="font-mono text-sm sm:text-base font-bold text-[#c8102e]">60:00</span>
+        <button type="button" onclick="toggleTimerVisibility()" title="Показати / приховати таймер" class="w-8 h-8 rounded bg-[#c8102e] hover:bg-[#a80d26] text-white flex items-center justify-center text-xs transition">
+          👁
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ОСНОВНИЙ КОНТЕЙНЕР -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7">
+
+    <!-- ЕКРАН 0A (НАЙПЕРШИЙ): ПРОБНИЙ НМТ — 2026 (ПІБ ТА ПОГОДЖЕННЯ З УГОДОЮ) -->
+    <section id="screen-nmt2026" class="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 px-6 py-10 sm:px-12 sm:py-14 text-center">
+      <h1 class="text-xl sm:text-3xl font-extrabold uppercase tracking-wide text-slate-800 mb-7">
+        ПРОБНИЙ НАЦІОНАЛЬНИЙ МУЛЬТИПРЕДМЕТНИЙ ТЕСТ — 2026
+      </h1>
+
+      <p class="text-sm sm:text-base text-slate-700 mb-4">
+        Будь ласка, впишіть своє ПІБ для початку тестування.
+      </p>
+
+      <div class="max-w-md mx-auto mb-5">
+        <input
+          type="text"
+          id="nmt2026-pib"
+          placeholder="Освітній Владислав Олексійович"
+          class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:border-[#0057b7] focus:ring-2 focus:ring-blue-100 outline-none text-center text-sm sm:text-base text-slate-800 placeholder-slate-400"
+          oninput="updateNmt2026ConfirmState()"
+        />
+        <p id="nmt2026-err" class="hidden text-xs font-semibold text-red-600 mt-1.5">
+          Вкажіть ПІБ та поставте позначку згоди з правилами.
+        </p>
       </div>
 
-      <!-- Поля реєстрації учасника та пошти отримувача -->
-      <div class="space-y-4 mb-6">
-        <div>
-          <label for="input-student" class="block text-sm font-bold text-slate-800 mb-1.5">
-            Прізвище та ім'я учня <span class="text-red-600">*</span>
-          </label>
-          <input
-            type="text"
-            id="input-student"
-            placeholder="Наприклад: Мельник Софія (11-Б)"
-            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm sm:text-base"
-            oninput="document.getElementById('err-student').classList.add('hidden')"
-          />
-          <p id="err-student" class="hidden text-xs font-semibold text-red-600 mt-1">
-            Вкажіть прізвище та ім'я перед початком тестування.
-          </p>
-        </div>
+      <label class="inline-flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-slate-700 cursor-pointer select-none mb-7 max-w-lg mx-auto">
+        <input
+          type="checkbox"
+          id="nmt2026-agree"
+          class="w-4 h-4 rounded border-slate-400 text-[#c8102e] focus:ring-[#c8102e] cursor-pointer"
+          onchange="updateNmt2026ConfirmState()"
+        />
+        <span>
+          Я ознайомився(лася) та погоджуюся з
+          <button type="button" onclick="openLegalModal('terms')" class="text-[#c8102e] underline hover:text-[#a80d26] font-medium">Угодою користувача</button>
+          та
+          <button type="button" onclick="openLegalModal('privacy')" class="text-[#c8102e] underline hover:text-[#a80d26] font-medium">Політикою конфіденційності</button>
+        </span>
+      </label>
 
-        <div>
-          <label for="input-email" class="block text-sm font-bold text-slate-800 mb-1.5">
-            Електронна пошта вчителя (куди надіслати результат) <span class="text-red-600">*</span>
-          </label>
-          <input
-            type="email"
-            id="input-email"
-            placeholder="teacher@gmail.com"
-            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm sm:text-base"
-            oninput="document.getElementById('err-email').classList.add('hidden')"
-          />
-          <p id="err-email" class="hidden text-xs font-semibold text-red-600 mt-1">
-            Введіть коректну адресу електронної пошти (наприклад, name@gmail.com).
-          </p>
-          <p class="text-xs text-slate-500 mt-1">
-            Після завершення тесту протокол із балом НМТ (100–200) та розбором відповідей буде автоматично відправлено на цю пошту.
-          </p>
-        </div>
+      <div>
+        <button
+          type="button"
+          id="btn-nmt2026-confirm"
+          onclick="confirmNmt2026()"
+          class="px-10 py-3 rounded-md bg-[#dc8b9a] hover:bg-[#c8102e] text-white font-semibold text-sm sm:text-base shadow-sm transition cursor-pointer"
+        >
+          Підтвердити
+        </button>
       </div>
-
-      <button onclick="startExam()" class="w-full py-3.5 px-6 rounded-xl bg-[#0057b7] hover:bg-[#004494] text-white font-bold text-sm sm:text-base shadow-sm transition">
-        Розпочати тест з математики
-      </button>
     </section>
 
-    <!-- ЕКРАН 2: РОБОЧА ЗОНА ТЕСТУ -->
-    <section id="screen-exam" class="hidden">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <!-- ЕКРАН 0: ПРАВИЛА ПРОХОДЖЕННЯ НМТ ТА ІНСТРУКЦІЯ -->
+    <section id="screen-rules" class="hidden max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10 space-y-5 text-sm sm:text-[15px] text-slate-800 leading-relaxed">
+      <p>
+        Якщо Ви вважатимете, що під час тестування було допущено порушення процедури проведення НМТ — до виходу з ТЕЦ подайте відповідальному за ТЕЦ апеляційну заяву щодо порушення процедури проведення тестування.
+      </p>
 
-        <!-- ЛІВА КОЛОНКА: ЗАВДАННЯ -->
-        <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8 order-2 lg:order-1">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
-            <div class="flex items-center gap-2.5">
-              <span id="badge-qnum" class="px-3 py-1 rounded-lg bg-[#0057b7] text-white font-bold text-sm">Завдання 1</span>
-              <span id="badge-qtype" class="text-xs sm:text-sm font-medium text-slate-500">Вибір однієї відповіді (1 бал)</span>
-            </div>
-            <span id="badge-topic" class="text-xs bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md font-medium">Алгебра</span>
-          </div>
+      <p>
+        <strong>Увага!</strong> НМТ проходитиме у <strong>два етапи</strong>. Під час першого етапу тестування передбачено виконання завдань з української мови та математики, під час другого — з історії України й навчального предмета на вибір, який Ви вказали під час реєстрації для участі в НМТ. На кожний етап тестування відведено по 120 хвилин. Між ними передбачено перерву тривалістю 20 хвилин, під час якої Ви можете вийти з аудиторії й за вказівниками пройти до спеціального приміщення для перебування під час перерви або залишитися в ній. Виходити за межі ТЕЦ заборонено.
+      </p>
 
-          <!-- Умова завдання -->
-          <div id="box-question" class="text-base sm:text-[17px] text-slate-900 leading-relaxed mb-6 space-y-4"></div>
+      <p>
+        <strong>Наголошуємо</strong>: Ви маєте своєчасно повернутися до аудиторії для проходження другого етапу тестування. Час його початку повідомить старший інструктор.
+      </p>
 
-          <!-- Поле для вибору / введення відповіді -->
-          <div id="box-answers" class="mb-6"></div>
+      <p>
+        Після завершення виконання завдань другого етапу тестування Ви маєте підійти до старшого інструктора й поставити підпис в Аудиторному протоколі, після чого зможете вийти з аудиторії та ТЕЦ.
+      </p>
 
-          <!-- Нижні кнопки навігації -->
-          <div class="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-            <button id="btn-prev" onclick="navigateTo(activeIdx - 1)" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold disabled:opacity-40 disabled:pointer-events-none">
-              ← Назад
-            </button>
+      <h2 class="text-center text-lg sm:text-xl font-bold text-slate-900 pt-3">
+        Інструкція щодо роботи в сервісі НМТ
+      </h2>
 
-            <button onclick="saveAnswer()" class="px-5 py-2.5 rounded-xl bg-[#0057b7] hover:bg-[#004494] text-white text-sm font-bold shadow-sm transition">
-              Зберегти відповідь
-            </button>
+      <p>
+        Під час кожного етапу тестування Ви можете самостійно розподіляти час між предметами. Після натискання на кнопку «Розпочати роботу над тестом» та введення коду доступу, який повідомить старший інструктор, у правому верхньому куті екрана з'явиться таймер відліку часу, який показуватиме, скільки часу залишилося до завершення виконання завдань відповідного етапу тестування. Розпочати роботу над тестом Ви можете з будь-якого предмета певного етапу тестування. Повернутися до виконання завдань з окремого предмета й надати та зберегти відповіді можна протягом усього часу, відведеного на виконання завдань певного етапу тестування. Переходячи від одного предмета до іншого, уважно читайте спливне повідомлення щодо кількості наданих Вами відповідей. Після завершення першого етапу тестування повернутися до виконання завдань з його предметів буде неможливо. Для зарахування відповіді на завдання Ви маєте натиснути на кнопку «Зберегти відповідь». Для виправлення відповіді Ви можете вибрати інший варіант і повторно натиснути на кнопку «Зберегти відповідь» — у такому разі буде зараховано останню збережену Вами відповідь. На боковій панелі, розташованій у верхньому правому куті екрана, відображатимуться опрацьовані Вами завдання.
+      </p>
+
+      <p>
+        <strong>Увага!</strong> Якщо Ви не збережете відповіді, її не буде зараховано під час визначення результату.
+      </p>
+
+      <p>
+        Уважно читайте завдання й правила їх виконання, зазначені перед завданнями кожної нової форми. Відповідайте лише після того, як уважно прочитали та зрозуміли завдання. За потреби використовуйте аркуш паперу, наданий Вам інструктором, як чернетку.
+      </p>
+
+      <p>
+        За потреби Ви можете користуватися довідковими матеріалами, що містяться у вкладці «Довідкові матеріали».
+      </p>
+
+      <p>
+        Якщо Ви дочасно завершите роботу над завданнями й збережете надані відповіді — можете завершити відповідний етап тестування, натиснувши на кнопку «Завершити роботу над тестом». <strong>Будьте уважні</strong>: на екрані з'явиться напис з інформацією про те, на які завдання з кожного навчального предмета Ви не надали та/або не зберегли відповідей. Ви можете повернутися до них, надати й зберегти відповіді.
+      </p>
+
+      <p>
+        Після натискання на кнопку «Завершити роботу над тестом» буде зараховано тільки збережені відповіді, повернутися до завдань буде неможливо.
+      </p>
+
+      <p>
+        Після завершення першого етапу тестування Ви отримаєте інформацію про кількість наданих і збережених Вами відповідей. Дізнатися про те, який тестовий бал з кожного предмета НМТ Ви отримали, можна лише після завершення роботи над завданнями другого етапу НМТ.
+      </p>
+
+      <p class="font-medium text-slate-900">
+        Зичимо успіху!
+      </p>
+
+      <div class="pt-4 border-t border-slate-200">
+        <button onclick="acceptRules()" class="px-7 py-3.5 rounded-md bg-[#c8102e] hover:bg-[#a80d26] text-white font-bold text-sm sm:text-base shadow-sm transition">
+          Я погоджуюсь з правилами тесту
+        </button>
+      </div>
+    </section>
+
+    <!-- ЕКРАН 1: СТАРТОВА СТОРІНКА -->
+    <section id="screen-start" class="hidden max-w-2xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-9">
 
             <button id="btn-next" onclick="navigateTo(activeIdx + 1)" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold disabled:opacity-40 disabled:pointer-events-none">
               Далі →
@@ -295,88 +307,88 @@
         </div>
 
         <!-- ПРАВА ВЕРХНЯ ПАНЕЛЬ: ХІД ВИКОНАННЯ ЗАВДАНЬ -->
-        <aside class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 order-1 lg:order-2 lg:sticky lg:top-20">
-          <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Хід виконання завдань</span>
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700">
-              <strong id="count-saved">0</strong> / 22
-            </span>
-          </div>
-
-          <div id="grid-nav" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-1.5 mb-3"></div>
-
-          <div class="flex flex-wrap items-center gap-3 pt-2.5 border-t border-slate-100 text-[11px] text-slate-500">
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#0057b7] inline-block"></span> Поточне</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-100 border border-emerald-500 inline-block"></span> Збережено</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-white border border-slate-300 inline-block"></span> Порожнє</span>
-          </div>
-        </aside>
-
+  <!-- МОДАЛЬНЕ ВІКНО: ДОВІДКОВІ МАТЕРІАЛИ НМТ (ОФІЦІЙНИЙ PDF УЦОЯО + ТАБЛИЦІ) -->
+  <div id="modal-ref" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-5xl w-full h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-4 sm:px-5 py-3 bg-[#0057b7] text-white flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-sm sm:text-base">Довідкові матеріали УЦОЯО (Математика)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="tab-ref-pdf" onclick="switchRefTab('pdf')" class="px-3 py-1 rounded-lg bg-white text-[#0057b7] text-xs font-bold transition">
+            📄 Офіційний PDF УЦОЯО
+          </button>
+          <button id="tab-ref-html" onclick="switchRefTab('html')" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">
+            📐 Формули та таблиці (офлайн)
+          </button>
+          <button onclick="closeRefModal()" class="ml-2 text-white/80 hover:text-white text-2xl leading-none px-1">&times;</button>
+        </div>
       </div>
-    </section>
 
-    <!-- ЕКРАН 3: РЕЗУЛЬТАТИ ТА ВІДПРАВКА НА ПОШТУ -->
-    <section id="screen-result" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Результати пробного НМТ з математики</span>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1" id="res-name">Учасник</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Отримувач звіту: <span id="res-email-target" class="font-semibold text-slate-700"></span></p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="openMailClientFallback()" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold transition">
-              ✉️ Відкрити в поштовому клієнті
-            </button>
-            <button onclick="resetToStart()" class="px-4 py-2 rounded-xl bg-[#0057b7] hover:bg-[#004494] text-white text-xs sm:text-sm font-bold transition">
-              Новий тест
-            </button>
-          </div>
+      <!-- Вкладка 1: Вбудований PDF УЦОЯО (без виходу з повноекранного режиму) -->
+      <div id="ref-view-pdf" class="flex-1 flex flex-col bg-slate-100">
+        <div class="px-4 py-2 bg-amber-50 border-b border-amber-200 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-2">
+          <span>Джерело: <strong>testportal.gov.ua/wp-content/uploads/2022/04/ZNO_Math_dovidkovy-materialy.pdf</strong></span>
+          <button onclick="switchRefTab('html')" class="underline font-semibold text-blue-700">
+            Якщо PDF не завантажився — відкрити вбудовані формули →
+          </button>
         </div>
-
-        <!-- Статус відправки листа на пошту -->
-        <div id="mail-status-box" class="mb-6 p-4 rounded-xl border text-sm font-medium flex items-start gap-3">
-          <span id="mail-status-icon" class="text-lg leading-none">⏳</span>
-          <div id="mail-status-text">Відправка протоколу тестування на електронну пошту...</div>
-        </div>
-
-        <!-- Картки балів як на osvita.ua -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-          <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 text-center">
-            <div class="text-xs font-semibold text-blue-800 uppercase">Рейтинговий бал (100–200)</div>
-            <div class="text-3xl sm:text-4xl font-extrabold text-[#0057b7] mt-1" id="res-nmt-200">100</div>
-            <div class="text-xs text-slate-500 mt-1" id="res-pass-status">Поріг подолано</div>
-          </div>
-
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
-            <div class="text-xs font-semibold text-slate-600 uppercase">Тестовий бал</div>
-            <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1" id="res-raw-score">0 / 32</div>
-            <div class="text-xs text-slate-500 mt-1" id="res-percent">0% правильних</div>
-          </div>
-
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
-            <div class="text-xs font-semibold text-slate-600 uppercase">Витрачений час</div>
-            <div class="text-3xl sm:text-4xl font-extrabold text-slate-700 mt-1" id="res-duration">00:00</div>
-            <div class="text-xs text-slate-500 mt-1">з 60:00 хв</div>
-          </div>
-        </div>
-
-        <!-- Розбір усіх 22 завдань -->
-        <h3 class="text-base font-extrabold text-slate-900 mb-3">Детальний протокол відповідей:</h3>
-        <div id="res-details" class="space-y-3"></div>
+        <iframe
+          id="ref-pdf-frame"
+          src="https://docs.google.com/gview?embedded=true&url=https://testportal.gov.ua/wp-content/uploads/2022/04/ZNO_Math_dovidkovy-materialy.pdf"
+          class="w-full flex-1 border-0"
+          title="Довідкові матеріали УЦОЯО PDF"
+        ></iframe>
       </div>
-    </section>
 
-  </main>
+      <!-- Вкладка 2: Повний офлайн-довідник усіх формул УЦОЯО -->
+      <div id="modal-ref-content" class="hidden p-5 overflow-y-auto space-y-4 text-sm text-slate-800 flex-1"></div>
+    </div>
+  </div>
 
-  <!-- МОДАЛЬНЕ ВІКНО: ДОВІДКОВІ МАТЕРІАЛИ НМТ -->
-  <div id="modal-ref" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-xl overflow-hidden">
+  <!-- МОДАЛЬНЕ ВІКНО: ПОПЕРЕДЖЕННЯ ПРО ВИХІД ІЗ ПОВНОЕКРАННОГО РЕЖИМУ -->
+  <div id="modal-violation-warn" class="hidden fixed inset-0 z-[60] bg-black/80 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-t-4 border-red-600 text-center">
+      <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-2xl mx-auto mb-3">
+        ⚠️
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-900 mb-2">Зафіксовано порушення режиму тестування!</h3>
+      <p id="violation-warn-text" class="text-sm text-slate-600 mb-5"></p>
+      <button onclick="returnToFullscreen()" class="w-full py-3 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-sm transition">
+        Повернутися у повноекранний режим
+      </button>
+    </div>
+  </div>
+
+  <!-- ЕКРАН 4: ТЕСТ АНУЛЬОВАНО (ЧЕРВОНИЙ ЕКРАН ЯК НА СКРІНШОТІ) -->
+  <div id="screen-annulled" class="hidden fixed inset-0 z-[70] bg-[#c8102e] text-white flex flex-col items-center justify-center p-6 text-center">
+    <div class="max-w-xl w-full space-y-5">
+      <div class="flex items-center justify-center gap-4 text-3xl sm:text-5xl font-extrabold tracking-tight">
+        <span class="text-[#ff3b1f] drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]">✖</span>
+        <span>ТЕСТ АНУЛЬОВАНО</span>
+        <span class="text-[#ff3b1f] drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]">✖</span>
+      </div>
+
+      <p class="text-lg sm:text-xl font-bold text-white">
+        Ліміт порушень вичерпано
+      </p>
+
+      <p class="text-base sm:text-lg font-semibold text-white/75">
+        Ваш результат: 0 балів.
+      </p>
+  <!-- МОДАЛЬНЕ ВІКНО: УГОДА КОРИСТУВАЧА ТА ПОЛІТИКА КОНФІДЕНЦІЙНОСТІ -->
+  <div id="modal-legal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[80vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="px-5 py-3.5 bg-[#0057b7] text-white flex items-center justify-between">
-        <span class="font-bold text-sm sm:text-base">Довідкові матеріали НМТ з математики</span>
-        <button onclick="closeRefModal()" class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
+        <h3 id="legal-modal-title" class="font-bold text-sm sm:text-base">Угода користувача</h3>
+        <button type="button" onclick="closeLegalModal()" class="text-white/80 hover:text-white text-2xl leading-none px-1">&times;</button>
       </div>
-      <div id="modal-ref-content" class="p-5 overflow-y-auto space-y-4 text-sm text-slate-800"></div>
+      <div id="legal-modal-body" class="p-5 overflow-y-auto space-y-3 text-sm text-slate-700 leading-relaxed"></div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button type="button" onclick="closeLegalModal()" class="px-4 py-2 rounded-lg bg-[#0057b7] hover:bg-[#004494] text-white text-sm font-semibold">
+          Зрозуміло
+        </button>
+      </div>
     </div>
   </div>
 
@@ -398,285 +410,64 @@
 
   <script>
     // =========================================================================
-    // ВБУДОВАНА ПОШТА ВЧИТЕЛЯ ЗА ЗАМОВЧУВАННЯМ (можна вписати свою адресу тут)
-    // =========================================================================
-    const DEFAULT_TEACHER_EMAIL = "";
-
-    // =========================================================================
-    // ТАБЛИЦЯ ПЕРЕВЕДЕННЯ ТЕСТОВИХ БАЛІВ НМТ З МАТЕМАТИКИ У ШКАЛУ 100–200 (УЦОЯО)
-    // =========================================================================
-    const NMT_SCALE_200 = {
-      0: "Не склав", 1: "Не склав", 2: "Не склав", 3: "Не склав", 4: "Не склав",
-      5: 100, 6: 108, 7: 115, 8: 121, 9: 126, 10: 131, 11: 135, 12: 138,
-      13: 141, 14: 144, 15: 146, 16: 148, 17: 150, 18: 152, 19: 154, 20: 156,
-      21: 158, 22: 161, 23: 164, 24: 167, 25: 170, 26: 173, 27: 177, 28: 181,
-      29: 185, 30: 190, 31: 195, 32: 200
-    };
-
-    // =========================================================================
-    // АВТОНОМНИЙ РЕНДЕРЕР МАТЕМАТИЧНИХ ФОРМУЛ (БЕЗ ВИДИМИХ СИМВОЛІВ $)
-    // =========================================================================
-    function renderMathHtml(text) {
-      if (!text) return "";
-      return text.replace(/\$([^$]+?)\$/g, (_, expr) => {
-        let s = expr.trim();
-        s = s.replace(/\\displaystyle\s*/g, "");
-        s = s.replace(/\\left\(/g, "(").replace(/\\right\)/g, ")");
-        s = s.replace(/\\left\[/g, "[").replace(/\\right\]/g, "]");
-        s = s.replace(/\\left\|/g, "|").replace(/\\right\|/g, "|");
-        s = s.replace(/\{,\}/g, ",");
-        s = s.replace(/\\,/g, " ").replace(/\\;/g, " ");
-        s = s.replace(/\\text\{([^}]+)\}/g, "$1");
-        s = s.replace(/\\pi\b/g, "π").replace(/\\alpha\b/g, "α").replace(/\\beta\b/g, "β");
-        s = s.replace(/\\circ/g, "°").replace(/\\angle/g, "∠").replace(/\\triangle/g, "△");
-        s = s.replace(/\\le\b/g, "≤").replace(/\\ge\b/g, "≥").replace(/\\ne\b/g, "≠");
-        s = s.replace(/\\in\b/g, "∈").replace(/\\cup\b/g, "∪").replace(/\\infty/g, "∞");
-        s = s.replace(/\\cdot/g, "·").replace(/\\times/g, "×");
-        s = s.replace(/\\sin\b/g, "sin").replace(/\\cos\b/g, "cos").replace(/\\tg\b/g, "tg");
-        s = s.replace(/\\log_\{([^}]+)\}/g, "log<sub>$1</sub>").replace(/\\log_([0-9a-zA-Z])/g, "log<sub>$1</sub>");
-
-        // Інтеграл із межами
-        s = s.replace(/\\int_\{([^}]+)\}\^\{([^}]+)\}/g, (_, a, b) => {
-          return `<span class="m-int"><span class="m-int-sign">∫</span><span class="m-int-lim"><span>${b}</span><span>${a}</span></span></span>`;
-        });
-
-        // Дроби
-        for (let i = 0; i < 2; i++) {
-          s = s.replace(/\\d?frac\{([^{}]+)\}\{([^{}]+)\}/g, (_, num, den) => {
-            return `<span class="m-frac"><span class="m-frac-top">${num}</span><span class="m-frac-bot">${den}</span></span>`;
-          });
-        }
-
-        // Корені
-        s = s.replace(/\\sqrt\[([^\]]+)\]\{([^}]+)\}/g, "<sup>$1</sup>√($2)");
-        s = s.replace(/\\sqrt\{([^}]+)\}/g, "√($1)");
-
-        // Степені та індекси
-        s = s.replace(/\^\{([^}]+)\}/g, "<sup>$1</sup>");
-        s = s.replace(/\^([a-zA-Z0-9\-])/g, "<sup>$1</sup>");
-        s = s.replace(/_\{([^}]+)\}/g, "<sub>$1</sub>");
-        s = s.replace(/_([a-zA-Z0-9])/g, "<sub>$1</sub>");
-
-        return `<span class="font-serif tracking-wide">${s}</span>`;
-      });
-    }
-
-    // Очищення формул для текстового листа на пошту
-    function stripMathForEmail(text) {
-      return text
-        .replace(/\$/g, "")
-        .replace(/\\dfrac\{([^{}]+)\}\{([^{}]+)\}/g, "($1)/($2)")
-        .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, "($1)/($2)")
-        .replace(/\\sqrt\{([^}]+)\}/g, "√($1)")
-        .replace(/\\circ/g, "°")
-        .replace(/\\pi/g, "π")
-        .replace(/\\le/g, "≤")
-        .replace(/\\ge/g, "≥")
-        .replace(/\\infty/g, "∞")
-        .replace(/\\in/g, "∈")
-        .replace(/\{,\}/g, ",")
-        .replace(/\\text\{([^}]+)\}/g, "$1")
-        .replace(/\\,/g, " ");
-    }
-
-    // =========================================================================
-    // 22 ЗАВДАННЯ НМТ З МАТЕМАТИКИ (15 ВИБІР + 3 ВІДПОВІДНІСТЬ + 4 ВІДКРИТІ)
-    // =========================================================================
-    const MATH_NMT_QUESTIONS = [
-      // --- БЛОК 1: Вибір однієї правильної відповіді (1–15, по 1 балу) ---
-      {
-        id: 1, type: "single", points: 1, topic: "Числа і вирази",
-        question: "Обчисліть значення виразу $\\dfrac{3{,}6 - 1{,}2}{0{,}4}$.",
-        options: ["$6$", "$0{,}6$", "$60$", "$4{,}5$", "$3$"],
-        correct: 0
-      },
-      {
-        id: 2, type: "single", points: 1, topic: "Відсотки",
-        question: "Вартість квитка на потяг становить $400\\text{ грн}$. Учень має право на знижку $25\\%$. Скільки гривень заплатить учень за цей квиток?",
-        options: ["$375\\text{ грн}$", "$300\\text{ грн}$", "$100\\text{ грн}$", "$325\\text{ грн}$", "$350\\text{ грн}$"],
-        correct: 1
-      },
-      {
-        id: 3, type: "single", points: 1, topic: "Геометрія • Трикутники",
-        question: "У трикутнику $ABC$ кут $A = 42^\\circ$, а зовнішній кут при вершині $B$ дорівнює $115^\\circ$. Знайдіть градусну міру кута $C$.",
-        options: ["$65^\\circ$", "$73^\\circ$", "$42^\\circ$", "$157^\\circ$", "$68^\\circ$"],
-        correct: 1
-      },
-      {
-        id: 4, type: "single", points: 1, topic: "Степені та вирази",
-        question: "Спростіть вираз $\\dfrac{a^6 \\cdot a^{-2}}{a^3}$, де $a \\ne 0$.",
-        options: ["$a$", "$a^7$", "$a^{-1}$", "$a^4$", "$a^{11}$"],
-        correct: 0
-      },
-      {
-        id: 5, type: "single", points: 1, topic: "Рівняння",
-        question: "Розв'яжіть рівняння $3(x - 2) = 2x + 5$.",
-        options: ["$11$", "$-1$", "$7$", "$1$", "$5$"],
-        correct: 0
-      },
-      {
-        id: 6, type: "single", points: 1, topic: "Арифметична прогресія",
-        question: "У арифметичній прогресії $(a_n)$ перший член $a_1 = 4$, а різниця $d = -3$. Знайдіть п'ятий член цієї прогресії.",
-        options: ["$-8$", "$-11$", "$16$", "$-5$", "$19$"],
-        correct: 0
-      },
-      {
-        id: 7, type: "single", points: 1, topic: "Функції та графіки",
-        question: "Графік функції $y = x^2 - 4x + 3$ перетинає вісь $Oy$ у точці з координатами:",
-        options: ["$(0; 3)$", "$(3; 0)$", "$(1; 0)$", "$(0; -4)$", "$(2; -1)$"],
-        correct: 0
-      },
-      {
-        id: 8, type: "single", points: 1, topic: "Нерівності",
-        question: "Розв'яжіть нерівність $5 - 2x \\ge 11$.",
-        options: ["$(-\\infty; -3]$", "$[-3; +\\infty)$", "$(-\\infty; 3]$", "$(-\\infty; -8]$", "$[3; +\\infty)$"],
-        correct: 0
-      },
-      {
-        id: 9, type: "single", points: 1, topic: "Логарифми",
-        question: "Обчисліть $\\log_3 54 - \\log_3 2$.",
-        options: ["$3$", "$27$", "$2$", "$4$", "$9$"],
-        correct: 0
-      },
-      {
-        id: 10, type: "single", points: 1, topic: "Чотирикутники",
-        question: "Периметр ромба дорівнює $48\\text{ см}$, а один із його кутів становить $60^\\circ$. Знайдіть меншу діагональ цього ромба.",
-        options: ["$12\\text{ см}$", "$6\\text{ см}$", "$24\\text{ см}$", "$12\\sqrt{3}\\text{ см}$", "$8\\text{ см}$"],
-        correct: 0
-      },
-      {
-        id: 11, type: "single", points: 1, topic: "Показникові рівняння",
-        question: "Розв'яжіть рівняння $2^{3x - 1} = 32$.",
-        options: ["$2$", "$3$", "$1$", "$\\dfrac{5}{3}$", "$4$"],
-        correct: 0
-      },
-      {
-        id: 12, type: "single", points: 1, topic: "Тригонометрія",
-        question: "Спростіть вираз $1 - \\sin^2\\alpha$.",
-        options: ["$\\cos^2\\alpha$", "$\\sin^2\\alpha$", "$\\cos 2\\alpha$", "$-\\cos^2\\alpha$", "$1$"],
-        correct: 0
-      },
-      {
-        id: 13, type: "single", points: 1, topic: "Похідна функції",
-        question: "Знайдіть похідну функції $f(x) = x^4 - 3x^2 + 7$.",
-        options: ["$4x^3 - 6x$", "$4x^3 - 3x$", "$x^3 - 6x$", "$4x^3 - 6x + 7$", "$4x^4 - 6x^2$"],
-        correct: 0
-      },
-      {
-        id: 14, type: "single", points: 1, topic: "Стереометрія • Призма",
-        question: "Основою прямої призми є прямокутний трикутник із катетами $6\\text{ см}$ і $8\\text{ см}$. Висота призми дорівнює $5\\text{ см}$. Знайдіть об'єм цієї призми.",
-        options: ["$120\\text{ см}^3$", "$240\\text{ см}^3$", "$60\\text{ см}^3$", "$140\\text{ см}^3$", "$48\\text{ см}^3$"],
-        correct: 0
-      },
-      {
-        id: 15, type: "single", points: 1, topic: "Інтеграл",
-        question: "Обчисліть визначений інтеграл $\\displaystyle\\int_{0}^{2} 3x^2\\,dx$.",
-        options: ["$8$", "$6$", "$12$", "$4$", "$2$"],
-        correct: 0
-      },
-
-      // --- БЛОК 2: Установлення відповідності (16–18, по 3 бали) ---
-      {
-        id: 16, type: "matching", points: 3, topic: "Властивості функцій (1–3)",
-        question: "Установіть відповідність між функцією (1–3) та її властивістю (А–Д).",
-        leftItems: [
-          { num: "1", text: "$y = 2x - 4$" },
-          { num: "2", text: "$y = \\dfrac{6}{x}$" },
-          { num: "3", text: "$y = x^2 + 1$" }
-        ],
-        rightOptions: [
-          { letter: "А", text: "Графіком функції є гіпербола" },
-          { letter: "Б", text: "Функція спадає на всій числовій прямій" },
-          { letter: "В", text: "Найменше значення функції дорівнює $1$" },
-          { letter: "Г", text: "Графік перетинає вісь $Ox$ у точці $(2; 0)$" },
-          { letter: "Д", text: "Функція є непарною і зростає на $(0; +\\infty)$" }
-        ],
-        correctMap: { 0: 3, 1: 0, 2: 2 } // 1-Г, 2-А, 3-В
-      },
-      {
-        id: 17, type: "matching", points: 3, topic: "Числа та вирази (1–3)",
-        question: "Установіть відповідність між числовим виразом (1–3) та його значенням (А–Д).",
-        leftItems: [
-          { num: "1", text: "$\\sqrt{48} : \\sqrt{3}$" },
-          { num: "2", text: "$\\left(\\dfrac{1}{2}\\right)^{-3}$" },
-          { num: "3", text: "$\\log_2 32$" }
-        ],
-        rightOptions: [
-          { letter: "А", text: "$4$" },
-          { letter: "Б", text: "$5$" },
-          { letter: "В", text: "$6$" },
-          { letter: "Г", text: "$8$" },
-          { letter: "Д", text: "$16$" }
-        ],
-        correctMap: { 0: 0, 1: 3, 2: 1 } // 1-А, 2-Г, 3-Б
-      },
-      {
-        id: 18, type: "matching", points: 3, topic: "Планіметрія • Коло і многокутники (1–3)",
-        question: "Установіть відповідність між геометричною фігурою (1–3) та її площею (А–Д).",
-        leftItems: [
-          { num: "1", text: "Квадрат зі стороною $6\\text{ см}$" },
-          { num: "2", text: "Прямокутний трикутник із катетами $4\\text{ см}$ і $9\\text{ см}$" },
-          { num: "3", text: "Трапеція з основами $5\\text{ см}$, $7\\text{ см}$ та висотою $4\\text{ см}$" }
-        ],
-        rightOptions: [
-          { letter: "А", text: "$18\\text{ см}^2$" },
-          { letter: "Б", text: "$24\\text{ см}^2$" },
-          { letter: "В", text: "$36\\text{ см}^2$" },
-          { letter: "Г", text: "$48\\text{ см}^2$" },
-          { letter: "Д", text: "$12\\text{ см}^2$" }
-        ],
-        correctMap: { 0: 2, 1: 0, 2: 1 } // 1-В, 2-А, 3-Б
-      },
-
-      // --- БЛОК 3: Завдання відкритої форми з короткою відповіддю (19–22, по 2 бали) ---
-      {
-        id: 19, type: "short", points: 2, topic: "Система рівнянь",
-        question: "Розв'яжіть систему рівнянь $\\begin{cases} 2x + y = 11, \\\\ x - y = 4. \\end{cases}$ У відповідь запишіть добуток $x_0 \\cdot y_0$, де $(x_0; y_0)$ — розв'язок системи.",
-        correctValues: ["5"]
-      },
-      {
-        id: 20, type: "short", points: 2, topic: "Комбінаторика та ймовірність",
-        question: "У коробці лежать $6$ синіх і $9$ жовтих кульок. Яка ймовірність того, що навмання вийнята з коробки кулька виявиться синьою? Відповідь запишіть десятковим дробом.",
-        correctValues: ["0,4", "0.4"]
-      },
-      {
-        id: 21, type: "short", points: 2, topic: "Стереометрія • Конус",
-        question: "Радіус основи конуса дорівнює $3\\text{ см}$, а твірна — $5\\text{ см}$. Знайдіть об'єм $V$ цього конуса. У відповідь запишіть значення $\\dfrac{V}{\\pi}$.",
-        correctValues: ["12"]
-      },
-      {
-        id: 22, type: "short", points: 2, topic: "Завдання з параметром",
-        question: "Визначте найменше ціле значення параметра $a$, за якого рівняння $x^2 - 6x + a = 0$ не має дійсних коренів.",
-        correctValues: ["10"]
-      }
-    ];
-
-    // =========================================================================
-    // ДОВІДКОВІ МАТЕРІАЛИ УЦОЯО
+    // ДОВІДКОВІ МАТЕРІАЛИ УЦОЯО (ПОВНИЙ ЗМІСТ ОФІЦІЙНОГО PDF)
     // =========================================================================
     function populateRefModal() {
       const box = document.getElementById("modal-ref-content");
       box.innerHTML = `
-        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
-          <h4 class="font-bold text-blue-900">Алгебра і початки аналізу</h4>
-          <p>${renderMathHtml("• Квадратне рівняння $ax^2 + bx + c = 0$: $D = b^2 - 4ac$, $x_{1,2} = \\dfrac{-b \\pm \\sqrt{D}}{2a}$.")}</p>
-          <p>${renderMathHtml("• Арифметична прогресія: $a_n = a_1 + d(n - 1)$, $S_n = \\dfrac{a_1 + a_n}{2} \\cdot n$.")}</p>
-          <p>${renderMathHtml("• Логарифми: $\\log_a(xy) = \\log_a x + \\log_a y$, $\\log_a\\left(\\dfrac{x}{y}\\right) = \\log_a x - \\log_a y$.")}</p>
-          <p>${renderMathHtml("• Тригонометрія: $\\sin^2\\alpha + \\cos^2\\alpha = 1$.")}</p>
-          <p>${renderMathHtml("• Похідна та інтеграл: $(x^n)' = nx^{n-1}$; $\\displaystyle\\int_{a}^{b} f(x)\\,dx = F(b) - F(a)$.")}</p>
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+          <h4 class="font-bold text-blue-900 border-b border-slate-200 pb-1">1. Алгебра і початки аналізу (УЦОЯО)</h4>
+          <p>${renderMathHtml("• Формули скороченого множення: $(a \\pm b)^2 = a^2 \\pm 2ab + b^2$; $a^2 - b^2 = (a - b)(a + b)$; $a^3 \\pm b^3 = (a \\pm b)(a^2 \\mp ab + b^2)$.")}</p>
+          <p>${renderMathHtml("• Квадратне рівняння $ax^2 + bx + c = 0$: $D = b^2 - 4ac$, $x_{1,2} = \\dfrac{-b \\pm \\sqrt{D}}{2a}$; теорема Вієта: $x_1 + x_2 = -\\dfrac{b}{a}$, $x_1 x_2 = \\dfrac{c}{a}$.")}</p>
+          <p>${renderMathHtml("• Степені та корені: $a^m \\cdot a^n = a^{m+n}$, $\\dfrac{a^m}{a^n} = a^{m-n}$, $(a^m)^n = a^{mn}$, $a^{-n} = \\dfrac{1}{a^n}$, $a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$.")}</p>
+          <p>${renderMathHtml("• Логарифми: $a^{\\log_a b} = b$; $\\log_a(xy) = \\log_a x + \\log_a y$; $\\log_a\\left(\\dfrac{x}{y}\\right) = \\log_a x - \\log_a y$; $\\log_a x^k = k\\log_a x$; $\\log_{a^k} x = \\dfrac{1}{k}\\log_a x$.")}</p>
+          <p>${renderMathHtml("• Арифметична прогресія: $a_n = a_1 + d(n - 1)$, $S_n = \\dfrac{a_1 + a_n}{2} \\cdot n = \\dfrac{2a_1 + d(n-1)}{2} \\cdot n$.")}</p>
+          <p>${renderMathHtml("• Геометрична прогресія: $b_n = b_1 \\cdot q^{n-1}$, $S_n = \\dfrac{b_1(q^n - 1)}{q - 1}$ ($q \\ne 1$), сума нескінченної ($|q| < 1$): $S = \\dfrac{b_1}{1 - q}$.")}</p>
+          <p>${renderMathHtml("• Комбінаторика та ймовірність: $P_n = n!$, $A_n^k = \\dfrac{n!}{(n-k)!}$, $C_n^k = \\dfrac{n!}{k!(n-k)!}$, $P(A) = \\dfrac{m}{n}$.")}</p>
         </div>
-        <div class="bg-blue-50/60 p-3.5 rounded-xl border border-blue-200 space-y-1.5">
-          <h4 class="font-bold text-blue-900">Геометрія</h4>
-          <p>${renderMathHtml("• Площа трикутника: $S = \\dfrac{1}{2}ah_a = \\dfrac{1}{2}ab\\sin\\gamma$.")}</p>
-          <p>${renderMathHtml("• Площа трапеції: $S = \\dfrac{a + b}{2} \\cdot h$.")}</p>
-          <p>${renderMathHtml("• Об'єм призми: $V = S_{\\text{осн}} \\cdot h$.")}</p>
-          <p>${renderMathHtml("• Об'єм конуса: $V = \\dfrac{1}{3}\\pi R^2 h$.")}</p>
+
+        <div class="bg-indigo-50/60 p-4 rounded-xl border border-indigo-200 space-y-2">
+          <h4 class="font-bold text-indigo-900 border-b border-indigo-200 pb-1">2. Тригонометрія, похідна та інтеграл</h4>
+          <p>${renderMathHtml("• Основні тотожності: $\\sin^2\\alpha + \\cos^2\\alpha = 1$; $1 + \\text{tg}^2\\alpha = \\dfrac{1}{\\cos^2\\alpha}$; $\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$; $\\cos 2\\alpha = \\cos^2\\alpha - \\sin^2\\alpha$.")}</p>
+          <p>${renderMathHtml("• Формули додавання: $\\sin(\\alpha \\pm \\beta) = \\sin\\alpha\\cos\\beta \\pm \\cos\\alpha\\sin\\beta$; $\\cos(\\alpha \\pm \\beta) = \\cos\\alpha\\cos\\beta \\mp \\sin\\alpha\\sin\\beta$.")}</p>
+          <p>${renderMathHtml("• Таблиця похідних: $(C)' = 0$; $(x^n)' = nx^{n-1}$; $(\\sqrt{x})' = \\dfrac{1}{2\\sqrt{x}}$; $(e^x)' = e^x$; $(a^x)' = a^x \\ln a$; $(\\ln x)' = \\dfrac{1}{x}$; $(\\sin x)' = \\cos x$; $(\\cos x)' = -\\sin x$.")}</p>
+          <p>${renderMathHtml("• Правила диференціювання: $(u \\pm v)' = u' \\pm v'$; $(uv)' = u'v + uv'$; $\\left(\\dfrac{u}{v}\\right)' = \\dfrac{u'v - uv'}{v^2}$.")}</p>
+          <p>${renderMathHtml("• Первісна та інтеграл: $\\int x^n\\,dx = \\dfrac{x^{n+1}}{n+1} + C$ ($n \\ne -1$); $\\displaystyle\\int_{a}^{b} f(x)\\,dx = F(b) - F(a)$.")}</p>
+        </div>
+
+        <div class="bg-blue-50/60 p-4 rounded-xl border border-blue-200 space-y-2">
+          <h4 class="font-bold text-blue-900 border-b border-blue-200 pb-1">3. Геометрія та координати</h4>
+          <p>${renderMathHtml("• Трикутник: $S = \\dfrac{1}{2}ah_a = \\dfrac{1}{2}ab\\sin\\gamma = \\sqrt{p(p-a)(p-b)(p-c)}$; теорема косинусів: $c^2 = a^2 + b^2 - 2ab\\cos\\gamma$; теорема синусів: $\\dfrac{a}{\\sin\\alpha} = \\dfrac{b}{\\sin\\beta} = \\dfrac{c}{\\sin\\gamma} = 2R$.")}</p>
+          <p>${renderMathHtml("• Прямокутний трикутник: $c^2 = a^2 + b^2$; $h_c^2 = a_c \\cdot b_c$; $a^2 = c \\cdot a_c$.")}</p>
+          <p>${renderMathHtml("• Чотирикутники та коло: $S_{\\text{пар}} = ab\\sin\\alpha$; $S_{\\text{ромба}} = \\dfrac{1}{2}d_1 d_2$; $S_{\\text{трап}} = \\dfrac{a+b}{2}h$; $L = 2\\pi R$; $S_{\\text{круга}} = \\pi R^2$.")}</p>
+          <p>${renderMathHtml("• Стереометрія: $V_{\\text{призми}} = S_{\\text{осн}}h$; $V_{\\text{пір}} = \\dfrac{1}{3}S_{\\text{осн}}h$; $V_{\\text{цил}} = \\pi R^2 h$, $S_{\\text{біч.цил}} = 2\\pi Rh$; $V_{\\text{кон}} = \\dfrac{1}{3}\\pi R^2 h$, $S_{\\text{біч.кон}} = \\pi Rl$; $V_{\\text{кулі}} = \\dfrac{4}{3}\\pi R^3$, $S_{\\text{сф}} = 4\\pi R^2$.")}</p>
+          <p>${renderMathHtml("• Координати та вектори: $|\\vec{a}| = \\sqrt{x^2 + y^2 + z^2}$; $\\vec{a} \\cdot \\vec{b} = x_1 x_2 + y_1 y_2 + z_1 z_2 = |\\vec{a}||\\vec{b}|\\cos\\varphi$.")}</p>
         </div>
       `;
     }
 
+    function switchRefTab(tab) {
+      const pdfView = document.getElementById("ref-view-pdf");
+      const htmlView = document.getElementById("modal-ref-content");
+      const btnPdf = document.getElementById("tab-ref-pdf");
+      const btnHtml = document.getElementById("tab-ref-html");
+
+      if (tab === "pdf") {
+        pdfView.classList.remove("hidden");
+        htmlView.classList.add("hidden");
+        btnPdf.className = "px-3 py-1 rounded-lg bg-white text-[#0057b7] text-xs font-bold transition";
+        btnHtml.className = "px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition";
+      } else {
+        populateRefModal();
+        pdfView.classList.add("hidden");
+        htmlView.classList.remove("hidden");
+        btnHtml.className = "px-3 py-1 rounded-lg bg-white text-[#0057b7] text-xs font-bold transition";
+        btnPdf.className = "px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition";
+      }
+    }
+
     // =========================================================================
-    // СТАН ТЕСТУВАННЯ
+    // СТАН ТЕСТУВАННЯ ТА КОНТРОЛЬ ПОВНОЕКРАННОГО РЕЖИМУ (АНТИЧИТ)
     // =========================================================================
     let studentFullName = "";
     let teacherEmail = "";
@@ -690,11 +481,222 @@
     let lastEmailSubject = "";
     let lastEmailBody = "";
 
+    // Античит: відстеження виходу з повноекранного режиму та зміни вкладки
+    let examIsActive = false;
+    let violationCount = 0;
+    const MAX_VIOLATIONS = 2;
+    let lastViolationTs = 0;
+
+    function requestExamFullscreen() {
+      const el = document.documentElement;
+      if (el.requestFullscreen) {
+        el.requestFullscreen().catch(() => {});
+      } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+      }
+    }
+
+    function exitExamFullscreen() {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function registerViolation(reasonText) {
+      if (!examIsActive) return;
+      const now = Date.now();
+      // Захист від подвійного спрацьовування (fullscreenchange + blur одночасно)
+      if (now - lastViolationTs < 900) return;
+      lastViolationTs = now;
+
+      violationCount++;
+      const badge = document.getElementById("cheat-badge");
+      badge.classList.remove("hidden");
+      document.getElementById("cheat-count").textContent = `${violationCount}/${MAX_VIOLATIONS}`;
+
+      if (violationCount >= MAX_VIOLATIONS) {
+        annulExamForCheating(reasonText);
+      } else {
+        const left = MAX_VIOLATIONS - violationCount;
+        document.getElementById("violation-warn-text").innerHTML =
+          `Причина: <strong>${reasonText}</strong>.<br>Це попередження <strong>${violationCount} із ${MAX_VIOLATIONS}</strong>. При наступному виході з повноекранного режиму або перемиканні вкладки тест буде негайно анульовано (0 балів).`;
+        document.getElementById("modal-violation-warn").classList.remove("hidden");
+      }
+    }
+
+    function returnToFullscreen() {
+      document.getElementById("modal-violation-warn").classList.add("hidden");
+      requestExamFullscreen();
+    }
+
+    function annulExamForCheating(lastReason) {
+      examIsActive = false;
+      clearInterval(timerHandle);
+      document.getElementById("modal-violation-warn").classList.add("hidden");
+      document.getElementById("modal-ref").classList.add("hidden");
+      document.getElementById("modal-confirm").classList.add("hidden");
+      document.getElementById("screen-exam").classList.add("hidden");
+      document.getElementById("header-actions").classList.add("hidden");
+      document.getElementById("screen-annulled").classList.remove("hidden");
+      exitExamFullscreen();
+
+      const elapsed = Math.floor((Date.now() - examStartMs) / 1000);
+      const mins = Math.floor(elapsed / 60);
+      const secs = elapsed % 60;
+      const durationStr = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+      lastEmailSubject = `[АНУЛЬОВАНО] Пробний НМТ з математики — ${studentFullName} (0 балів)`;
+      lastEmailBody = [
+        `ПРОТОКОЛ АНУЛЮВАННЯ ТЕСТУ НМТ З МАТЕМАТИКИ`,
+        `Дата: ${new Date().toLocaleString("uk-UA")}`,
+        `Учасник: ${studentFullName}`,
+        `Статус: ТЕСТ АНУЛЬОВАНО (Ліміт порушень вичерпано: ${violationCount}/${MAX_VIOLATIONS})`,
+        `Остання причина: ${lastReason}`,
+        `Результат: 0 балів (Не склав)`,
+        `Час до блокування: ${durationStr}`
+      ].join("\n");
+
+      document.getElementById("annulled-mail-note").textContent =
+        `Протокол про анулювання тесту автоматично надіслано на пошту ${teacherEmail}.`;
+
+      sendResultByEmail(teacherEmail, {
+        _subject: lastEmailSubject,
+        _template: "table",
+        _captcha: "false",
+        "Учасник тестування": studentFullName,
+        "Статус": "ТЕСТ АНУЛЬОВАНО (Ліміт порушень вичерпано)",
+        "Рейтинговий бал НМТ": "0 балів (Анульовано)",
+        "Причина": lastReason,
+        "Дата та час": new Date().toLocaleString("uk-UA")
+      });
+    }
+
+    function restartFromAnnulled() {
+      document.getElementById("screen-annulled").classList.add("hidden");
+      document.getElementById("screen-start").classList.remove("hidden");
+    }
+
+    document.addEventListener("fullscreenchange", () => {
+      if (examIsActive && !document.fullscreenElement) {
+        registerViolation("Вихід із повноекранного режиму");
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (examIsActive && document.hidden) {
+        registerViolation("Перемикання на іншу вкладку або згортання браузера");
+      }
+    });
+
     window.addEventListener("DOMContentLoaded", () => {
       if (DEFAULT_TEACHER_EMAIL) {
         document.getElementById("input-email").value = DEFAULT_TEACHER_EMAIL;
       }
+      updateNmt2026ConfirmState();
     });
+
+    function updateNmt2026ConfirmState() {
+      const pib = document.getElementById("nmt2026-pib").value.trim();
+      const agreed = document.getElementById("nmt2026-agree").checked;
+      const btn = document.getElementById("btn-nmt2026-confirm");
+
+      if (pib.length > 0 && agreed) {
+        btn.className = "px-10 py-3 rounded-md bg-[#c8102e] hover:bg-[#a80d26] text-white font-semibold text-sm sm:text-base shadow-sm transition cursor-pointer";
+      } else {
+        btn.className = "px-10 py-3 rounded-md bg-[#dc8b9a] hover:bg-[#c8102e] text-white font-semibold text-sm sm:text-base shadow-sm transition cursor-pointer";
+      }
+    }
+
+    function openLegalModal(type) {
+      const titleEl = document.getElementById("legal-modal-title");
+      const bodyEl = document.getElementById("legal-modal-body");
+
+      if (type === "privacy") {
+        titleEl.textContent = "Політика конфіденційності";
+        bodyEl.innerHTML = `
+          <p>Введені учасником ПІБ, результати виконання завдань пробного тестування та фіксація порушень режиму тестування використовуються виключно для оцінювання навчального прогресу та передачі звіту викладачу / організатору тестування.</p>
+          <p>Дані не передаються стороннім рекламним сервісам і обробляються з дотриманням вимог захисту персональних даних.</p>
+        `;
+      } else {
+        titleEl.textContent = "Угода користувача";
+        bodyEl.innerHTML = `
+          <p>Проходячи пробний національний мультипредметний тест з математики, учасник зобов'язується виконувати завдання самостійно, не залишати повноекранний режим і не перемикатися на сторонні вкладки чи ресурси.</p>
+          <p>У разі порушення правил процедури тестування робота може бути заблокована або анульована.</p>
+        `;
+      }
+
+      document.getElementById("modal-legal").classList.remove("hidden");
+    }
+
+    function closeLegalModal() {
+      document.getElementById("modal-legal").classList.add("hidden");
+    }
+
+    function confirmNmt2026() {
+      const pib = document.getElementById("nmt2026-pib").value.trim();
+      const agreed = document.getElementById("nmt2026-agree").checked;
+      const errEl = document.getElementById("nmt2026-err");
+
+      if (!pib || !agreed) {
+        errEl.classList.remove("hidden");
+        if (!pib) document.getElementById("nmt2026-pib").focus();
+        return;
+      }
+
+      errEl.classList.add("hidden");
+      studentFullName = pib;
+      document.getElementById("input-student").value = pib;
+      document.getElementById("screen-nmt2026").classList.add("hidden");
+      document.getElementById("screen-rules").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function acceptRules() {
+      document.getElementById("screen-rules").classList.add("hidden");
+      document.getElementById("screen-start").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openIntroSessionScreen() {
+      document.getElementById("screen-start").classList.add("hidden");
+      document.getElementById("screen-intro-session").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function backFromIntroSession() {
+      document.getElementById("screen-intro-session").classList.add("hidden");
+      document.getElementById("screen-start").classList.remove("hidden");
+    }
+
+    function dismissExamAlert() {
+      document.getElementById("exam-alert-box").classList.add("hidden");
+    }
+
+    function toggleTimerVisibility() {
+      const clock = document.getElementById("timer-clock");
+      clock.classList.toggle("opacity-0");
+    }
+
+    function goTopTab(tabName) {
+      if (tabName === "ref-pdf") {
+        openRefModal("pdf");
+      } else if (tabName === "ref-html") {
+        openRefModal("html");
+      } else if (tabName === "rules") {
+        document.getElementById("screen-nmt2026").classList.add("hidden");
+        document.getElementById("screen-start").classList.add("hidden");
+        document.getElementById("screen-intro-session").classList.add("hidden");
+        document.getElementById("screen-exam").classList.add("hidden");
+        document.getElementById("exam-alert-strip").classList.add("hidden");
+        document.getElementById("screen-rules").classList.remove("hidden");
+      } else if (tabName === "exam") {
+        if (examIsActive) {
+          document.getElementById("screen-rules").classList.add("hidden");
+          document.getElementById("screen-exam").classList.remove("hidden");
+          document.getElementById("exam-alert-strip").classList.remove("hidden");
+        }
+      }
+    }
 
     function startExam() {
       const nameEl = document.getElementById("input-student");
@@ -719,12 +721,22 @@
       savedStore = new Array(MATH_NMT_QUESTIONS.length).fill(null);
       timeLeftSec = 60 * 60;
       examStartMs = Date.now();
+      violationCount = 0;
+      examIsActive = true;
 
+      document.getElementById("cheat-badge").classList.add("hidden");
+      document.getElementById("cheat-count").textContent = `0/${MAX_VIOLATIONS}`;
       document.getElementById("screen-start").classList.add("hidden");
+      document.getElementById("screen-intro-session").classList.add("hidden");
       document.getElementById("screen-result").classList.add("hidden");
+      document.getElementById("screen-annulled").classList.add("hidden");
       document.getElementById("screen-exam").classList.remove("hidden");
       document.getElementById("header-actions").classList.remove("hidden");
+      document.getElementById("exam-alert-strip").classList.remove("hidden");
+      document.getElementById("exam-alert-box").classList.remove("hidden");
+      document.getElementById("participant-chip").textContent = `Учасник: ${studentFullName}`;
 
+      requestExamFullscreen();
       runTimer();
       renderNavPanel();
       navigateTo(0);
@@ -956,7 +968,7 @@
     }
 
     function openRefModal() {
-      populateRefModal();
+      switchRefTab("pdf");
       document.getElementById("modal-ref").classList.remove("hidden");
     }
 
@@ -984,15 +996,17 @@
       document.getElementById("confirm-text").textContent =
         `Ви зберегли відповіді на ${done} із ${MATH_NMT_QUESTIONS.length} завдань. Після завершення результат буде автоматично надіслано на пошту ${teacherEmail}.`;
       document.getElementById("modal-confirm").classList.remove("hidden");
-    }
-
-    function closeConfirmModal() {
-      document.getElementById("modal-confirm").classList.add("hidden");
-    }
-
-    function completeExam() {
-      closeConfirmModal();
+    function annullExamForCheating(lastReason) {
+      examIsActive = false;
       clearInterval(timerHandle);
+      document.getElementById("modal-violation-warn").classList.add("hidden");
+      document.getElementById("modal-ref").classList.add("hidden");
+      document.getElementById("modal-confirm").classList.add("hidden");
+      document.getElementById("screen-exam").classList.add("hidden");
+      document.getElementById("header-actions").classList.add("hidden");
+      document.getElementById("exam-alert-strip").classList.add("hidden");
+      document.getElementById("screen-annulled").classList.remove("hidden");
+      exitExamFullscreen();
 
       const elapsed = Math.floor((Date.now() - examStartMs) / 1000);
       const mins = Math.floor(elapsed / 60);
@@ -1001,6 +1015,7 @@
 
       document.getElementById("screen-exam").classList.add("hidden");
       document.getElementById("header-actions").classList.add("hidden");
+      document.getElementById("exam-alert-strip").classList.add("hidden");
       document.getElementById("screen-result").classList.remove("hidden");
 
       let rawPoints = 0;
